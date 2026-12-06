@@ -1,0 +1,2044 @@
+{
+  "version": "phase2-c-development-20261206",
+  "status": "provisional",
+  "position_base": 0,
+  "source": {
+    "native_memory_archive_sha256": "1e5efddc3a730375596adb7d099426edac2e26c71aad958dc567db9238aa5955",
+    "d_contract_archive_sha256": "e3a0476c1a3b3ad1e5602497948e6ff7bcaa74ff3e2c8923d066bce944f439b6",
+    "d_sentence_catalog_sha256": "afb9a8693d3ebac9880acca7d3f732b2c00f2d3a90eec10edd00c150f3213779",
+    "legacy_edge_review_sha256": "17749f88dc63e9f45f9501e14c31f843190b9c6ff3ce328e7592b919c8eaf989"
+  },
+  "parents": {
+    "conv-41/synthesis/009b5aed-853b-4a06-b087-a2831dacb52f": {
+      "text_sha256": "9961162918e45e531f9364d643f1787f3fc04e1ca76b82de86ada3979a3dd056",
+      "dependencies": [
+        [],
+        [
+          0
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          5
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-41/synthesis/029162b2-7215-48cc-89c9-d5311380aa9e": {
+      "text_sha256": "8097493f44703fe4a7a06809a6b4fdc8f7d43c64069cea00325bb920c937b43b",
+      "dependencies": [
+        [],
+        [],
+        [
+          1
+        ],
+        [],
+        [],
+        [],
+        [
+          5
+        ],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-41/synthesis/0c1aea4c-3e27-4d20-918d-f095f7f89a2f": {
+      "text_sha256": "f9229d7c7839903592caf12faa1a572a8d7248bcdb65bb646db8a704ea856870",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-41/synthesis/1396a5d0-ed09-4c97-beff-35176fac4858": {
+      "text_sha256": "a87a45e0f1251fc924dc09e739d767454d22b84f6af2e22df598fca49a664157",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          9
+        ],
+        []
+      ]
+    },
+    "conv-41/synthesis/18a2190a-b10f-4ca1-a1c7-41f57819e017": {
+      "text_sha256": "adde44f7c4f01a8fbc32d01ea350cfe0e2b3cba4ba2d49cab427652aeda14933",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-41/synthesis/1ab20e66-39ab-43a8-9142-b1c818224849": {
+      "text_sha256": "ea987f23f073752214761aa492a52f3ee44e8b6188d25fecc8f44a93f5b2fa46",
+      "dependencies": [
+        [],
+        [
+          0
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          5
+        ],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-41/synthesis/1cbbe2e0-81c0-4694-b904-2a112b40081a": {
+      "text_sha256": "53d4aca247c7a25cd8ec5d433637aaa4ea08a9da1212055c85f7859044c8125e",
+      "dependencies": [
+        [],
+        [
+          0
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          5
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-41/synthesis/213687bf-7b5a-40ac-8555-66de70871a2f": {
+      "text_sha256": "e27a311515025ca5866d88a40025a2383b5fe8274d49255f0d19374844f4bf06",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-41/synthesis/28947d17-2b0a-458b-b115-55434ad68e71": {
+      "text_sha256": "89318678047e9b118b56a17865d569c09403aa976d6acc1b3bf853d3bb1554dd",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          4
+        ],
+        [],
+        [],
+        [],
+        [
+          8
+        ],
+        [],
+        []
+      ]
+    },
+    "conv-41/synthesis/2cdedf01-fcb7-4ef3-9d1a-aaa376fb3e06": {
+      "text_sha256": "1e0ddc66caa14b4e14e66c78bde0ef71e3969a01f80a8b0a6343825fcda3bafb",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          4
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-41/synthesis/30f47b9d-56d2-4b09-9703-1613d9062587": {
+      "text_sha256": "b2707d78efd08bb912680b5c9b7d5e78acff7fbc0be17c8535eac818e74b1295",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          9
+        ],
+        [],
+        [],
+        [
+          12
+        ]
+      ]
+    },
+    "conv-41/synthesis/37774a5b-d418-4522-84c6-1ee417a167d3": {
+      "text_sha256": "6a009a24748fc02f1c6b51135dd5d086642b0f6b6d29f11fa90e8b2eb0801e05",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          8
+        ],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-41/synthesis/3a5f8c8f-a035-47b0-8b00-6d6b39ae72f3": {
+      "text_sha256": "a301429e1c3da48dbbbd91a4fe2491f2c0d696d6b356f86702a29262d13783d4",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [
+          2
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-41/synthesis/43068b61-faa9-4c38-9b12-0cc989675b73": {
+      "text_sha256": "c26391df98ee1bba358d27989199c01c9682942cf7fcc6332833ae00144efc6d",
+      "dependencies": [
+        [],
+        [
+          0
+        ],
+        [],
+        [
+          2
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          8
+        ],
+        []
+      ]
+    },
+    "conv-41/synthesis/4e05799d-1f5a-41dc-9713-2b7bdfec63f8": {
+      "text_sha256": "50cab9f4e81420dcb396777194b2cbb76f18e0e4020dee30640f32df58e5ed8f",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          5
+        ],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-41/synthesis/550af36d-4e8d-49be-a504-10ee65d35da8": {
+      "text_sha256": "8c6fa0f1d92f704e029f19bfdac9326424891246f2ce01b48eb96377de2ce77b",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-41/synthesis/6b35a0cb-9cd3-4898-bb3f-7a3a47571da4": {
+      "text_sha256": "c3d25660992511831eb36a67b74a953f032cffe9b914c4d5afbd058d6bb2652b",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-41/synthesis/7bba8950-a61d-49c4-9fa6-0a95bb516e76": {
+      "text_sha256": "97f51e53716124d1ec0e5b7d716e6f0df78b5fc9999bee5139323095ec0698ea",
+      "dependencies": [
+        [],
+        [
+          0
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-41/synthesis/8ba3d813-7657-485a-9821-1522a0df688e": {
+      "text_sha256": "c2cee0f4b01d22937e532550ceaf38d4cfb7ca3e6606e87780e179f2d6eada1b",
+      "dependencies": [
+        [],
+        [],
+        [
+          1
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          7
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-41/synthesis/930459e2-6017-42c2-a126-186b82991694": {
+      "text_sha256": "5318c9123fc959884cefddabd7dd0fe4100d9862aaf439523edda226c9321971",
+      "dependencies": [
+        [],
+        [
+          0
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          4
+        ]
+      ]
+    },
+    "conv-41/synthesis/992dfe83-cd1a-44e5-ace8-0d2d6a27bb8e": {
+      "text_sha256": "db09647e352b40695f500b0493a8aeabb4b8793a78c250b05e658b46802c40de",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [
+          2
+        ],
+        [],
+        [
+          4
+        ],
+        [],
+        [
+          6
+        ],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-41/synthesis/99544e0d-ce55-467f-ba47-15ae6246e71e": {
+      "text_sha256": "85a8922fb522ce103dee9102998b6d2f5524e182a089260a2e7b350a3787face",
+      "dependencies": [
+        [],
+        [
+          0
+        ],
+        [],
+        [
+          2
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-41/synthesis/9e8b4490-00a9-4ae1-a835-5249b076d91a": {
+      "text_sha256": "44f9e1dca59a52be8968702be6e958943985f729b11623b4cf50366867460e33",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [
+          2
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-41/synthesis/a0f4b83b-d59a-4f95-adda-63e1b4aadb6c": {
+      "text_sha256": "98646142c963198389b64bf5405f50b2105b7412c914bf22c27fd646057413aa",
+      "dependencies": [
+        [],
+        [
+          0
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-41/synthesis/a2152c8d-30e7-446f-9a87-34b39be4630e": {
+      "text_sha256": "87f761edac77106c3106903e4740834c36683ef73f60a9eb110f60dcf9826735",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          10
+        ],
+        [
+          10
+        ],
+        [],
+        []
+      ]
+    },
+    "conv-41/synthesis/a84aabc2-7672-4e89-9da4-be5d84e5494e": {
+      "text_sha256": "9dea290ff060d276992b34cbd093ecd425ce9b17d25129e0c92f1739cda85f5c",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [
+          0
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-41/synthesis/b4bd5293-bc49-4aaa-bf6b-1be80e12524b": {
+      "text_sha256": "7bebb142368ccee405eff844d6803324a3b63fed339bae4e2885cff89298c013",
+      "dependencies": [
+        [],
+        [
+          0
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          9
+        ],
+        [],
+        [],
+        [
+          12
+        ],
+        []
+      ]
+    },
+    "conv-41/synthesis/c1eee2fb-d594-4c74-9e08-81f934c9c006": {
+      "text_sha256": "44c8ff554daff4506e26c90891b127dd1747fd5548e690d89ac74d734da7879a",
+      "dependencies": [
+        [],
+        [],
+        [
+          1
+        ],
+        [],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [],
+        [],
+        [],
+        [
+          8
+        ],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-41/synthesis/ce4d8b91-3b6b-44a9-8a20-7ccbebab9b59": {
+      "text_sha256": "1c793b9ab9a5691913f51eb8abc86b0db133781ac54c2f7d80dadf47f8a07fc1",
+      "dependencies": [
+        [],
+        [],
+        [
+          1
+        ],
+        [],
+        [],
+        [],
+        [
+          5
+        ],
+        [],
+        []
+      ]
+    },
+    "conv-41/synthesis/d809f19f-180c-4761-b35a-17d20e751324": {
+      "text_sha256": "c4fc9a66df5e5d02e35593ee5c8e2607693d90f12d19d4a8c7b7eae9258f72fc",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [
+          3
+        ],
+        [],
+        [],
+        [
+          6
+        ],
+        [],
+        [],
+        [
+          9
+        ],
+        []
+      ]
+    },
+    "conv-41/synthesis/edfae2a6-3a7c-4bdc-95f3-844c1eea22fb": {
+      "text_sha256": "486b6920035b98475f3359013c054f4c342195172d75db2476d97f483e04c783",
+      "dependencies": [
+        [],
+        [
+          0
+        ],
+        [],
+        [],
+        [
+          3
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [],
+        []
+      ]
+    },
+    "conv-41/synthesis/f5f1b262-a520-4cea-801c-ce1b8d06823c": {
+      "text_sha256": "a71ffe5df9a69090f4c929f272d8b2c80b2bb5b25e04a094e0fd62fd3f29f426",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          9
+        ],
+        []
+      ]
+    },
+    "conv-42/synthesis/0455facc-9c00-4c87-a01d-8b9594712afe": {
+      "text_sha256": "4280dfe3f5d729021362af0a235b8ade835af612a97cfdeffff5da366d25028b",
+      "dependencies": [
+        [],
+        [
+          0
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          8
+        ],
+        [],
+        [
+          10
+        ],
+        [],
+        [
+          12
+        ],
+        []
+      ]
+    },
+    "conv-42/synthesis/09b634fd-dbe8-4075-9486-f90f9028a96f": {
+      "text_sha256": "01c0d6ba22b28a798cc596a70624de11021426545121dbc822635ed0ed64e85d",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [
+          1
+        ],
+        [],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [],
+        []
+      ]
+    },
+    "conv-42/synthesis/0a775a46-1ffe-41c1-92f8-fa83bf374786": {
+      "text_sha256": "67991cf3c3846c46673f8264f9a9a3adc46e239aa5c64e77e459b49b2c4902e2",
+      "dependencies": [
+        [],
+        [],
+        [
+          1
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          9
+        ],
+        [
+          9
+        ],
+        [
+          12
+        ],
+        []
+      ]
+    },
+    "conv-42/synthesis/0b0ee9b1-000b-4399-b5c2-992b254a1372": {
+      "text_sha256": "6cf4067281e1fb23f07eb1841cb183770802775d135cb049d66ea9a053fb6860",
+      "dependencies": [
+        [],
+        [
+          0
+        ],
+        [],
+        [],
+        [
+          3
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-42/synthesis/0f0ac26f-1690-47b7-b3b1-ac1c55adffd5": {
+      "text_sha256": "2b8b5bc06d1faea265e685769641f2ca1875d38bda4233c18de5a3998e9261ff",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          4
+        ],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-42/synthesis/13120d39-43e8-4c04-8f89-4dca1c08d906": {
+      "text_sha256": "e9490943a415a5aae9c6a50c116fdc5272bd4e313c025c5b353b2a15a804a0dd",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-42/synthesis/1e888ad1-209e-4aee-a669-00a64b29440a": {
+      "text_sha256": "056d6ed60642c172ccc9a3147662ec8fd168c6c9e6338a052ba5e3b21b873fba",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-42/synthesis/4e4e9d75-eeb9-4892-ae43-af84e482b92e": {
+      "text_sha256": "d9c7c80ffbb8f4721c10e707f577e1d9d4edbce6177f68559185dabebede0078",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [
+          3
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-42/synthesis/527d2ddf-f4c6-43bf-a5fe-54647b38b4d9": {
+      "text_sha256": "65fb05ed8af0a42fc2d3cf1e203db2efdf6dc58fe93cd0a7260d38e516448e7b",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-42/synthesis/5c1cfd34-27c5-43d9-af23-ea7e4fd28941": {
+      "text_sha256": "8dc062bfe6dc7b4816cbcd1d9f352b6f91b567261500ff7087f503b36acfd61d",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-42/synthesis/5d7e4dd2-3039-4f2b-9aee-98aa021f1a48": {
+      "text_sha256": "e73de01a45570775ffab31e0100a7ef85c612b406a86af584e898ab1f62efbb8",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-42/synthesis/6201499f-02e5-4d42-b05b-47191ded755a": {
+      "text_sha256": "0d9b21e473122194dc24666dd866f4770e718e94f7333133fa5a8e1605fb2633",
+      "dependencies": [
+        [],
+        [
+          0
+        ],
+        [],
+        [],
+        [],
+        [
+          4
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-42/synthesis/69a049e2-1fb2-4691-bdb5-fa19fed76a4a": {
+      "text_sha256": "8a56c2324152ce2255c9f5efe0724824b6d421b75361648a2eebcf057951e8f9",
+      "dependencies": [
+        [],
+        [
+          0
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          9
+        ],
+        [],
+        []
+      ]
+    },
+    "conv-42/synthesis/715ed51d-2136-47dc-9b0a-1e5496ce6dfb": {
+      "text_sha256": "906f8297a9182eeee21d556185284d50c7d73110e621ca746ead52eee7e65460",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [
+          2
+        ],
+        [],
+        [],
+        [
+          5
+        ],
+        [
+          5
+        ],
+        [],
+        [],
+        [
+          9
+        ],
+        [],
+        []
+      ]
+    },
+    "conv-42/synthesis/7c8abedb-e4cf-4fbf-94bc-0e36238492d3": {
+      "text_sha256": "719233c584a40e0d141a6e04fb528ed7122eb888f9206df5c6ffb55cb5c63394",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-42/synthesis/8449871a-b520-4fba-93cb-fa30b1fe7683": {
+      "text_sha256": "9f677265904390aaf388a13368de4c49e1ef887635857903d26731b78a5fd9a3",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          8
+        ],
+        [],
+        [],
+        [
+          0
+        ]
+      ]
+    },
+    "conv-42/synthesis/94abd55f-86c0-4502-978f-c8d0be3712ab": {
+      "text_sha256": "4668912e7c5d7045ada54071aeeccaa6a2a9f28f98732a0edf53ca48d058b4f4",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [
+          3
+        ],
+        [],
+        [
+          5
+        ],
+        [],
+        [],
+        [
+          8
+        ],
+        [],
+        [
+          10
+        ],
+        [],
+        [
+          5
+        ]
+      ]
+    },
+    "conv-42/synthesis/96ab4da0-2173-401e-ae37-1b0354e81c1d": {
+      "text_sha256": "ae604d14538828ca30a7cf79f457a2a9c8cdd150af3095e1809812b3dae963cf",
+      "dependencies": [
+        [],
+        [
+          0
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          7
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-42/synthesis/9dec5994-1f9a-43a6-9e04-08ee4a2e474d": {
+      "text_sha256": "128e06d28582043ce4acd89e7727b50d68581e9cd61d5b3894876a4bf5c55aee",
+      "dependencies": [
+        [],
+        [
+          0
+        ],
+        [],
+        [
+          2
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          9
+        ],
+        [],
+        [
+          11
+        ],
+        [],
+        []
+      ]
+    },
+    "conv-42/synthesis/a9f82f74-6b0a-4a69-8074-6f312a610e97": {
+      "text_sha256": "0dbdd9dd1b1cc847e51278b6d3aa1923abc63e9765e45cd172723fb35d3a53c1",
+      "dependencies": [
+        [],
+        [
+          0
+        ],
+        [],
+        [
+          0
+        ],
+        [],
+        [
+          4
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          9
+        ],
+        []
+      ]
+    },
+    "conv-42/synthesis/b583cda0-d570-474f-8a5f-8f91a838a59b": {
+      "text_sha256": "7dcca9cf443674fbbd81a624274616ea80831e4768c158f14cf77abc78270efd",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [],
+        [],
+        [
+          6
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-42/synthesis/c36a05a1-a410-4d2b-b563-3c73b3ce1b61": {
+      "text_sha256": "b36d4c77844bf667fb13578bf79f50e7725f36558f5cf7bf57c59c852e9a9149",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          7
+        ],
+        []
+      ]
+    },
+    "conv-42/synthesis/c55bd6b8-1a80-42c4-8f22-3bb11cd4a8ea": {
+      "text_sha256": "a7e9b6edf2d2aa29819834f5365bb4a6a04f4e8104cdba73a75bd3dce3c39dec",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-42/synthesis/c7f2a083-75f7-4094-a059-0de12b778f1d": {
+      "text_sha256": "97e4dd7cbc4c85860057c60da6f64919fd583887771cffbc228188ea0ed98b8f",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [
+          2
+        ],
+        [
+          0
+        ],
+        [],
+        [
+          5
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-42/synthesis/d6f80c2f-e538-4d4f-a715-96757955ea1a": {
+      "text_sha256": "1d1d6249b7ba102db9a91262be78e835b2fdca1b8fa3cdd155899493402a0227",
+      "dependencies": [
+        [],
+        [],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          7
+        ],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-42/synthesis/d9b05fe1-6353-41e6-810b-ad43380d837a": {
+      "text_sha256": "7d5876e6ddd937696e0c74d19a9beabcd49b819f6d3c40f512f415d6d0924a70",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-42/synthesis/e8bef209-cb06-48be-83c0-08adf4ee41db": {
+      "text_sha256": "aa9b815eb46716c446bf3fcb8d9e99f5f1750bccf1cf99ab24e965cca326ac7e",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          5
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-42/synthesis/f430c492-d5ca-4efb-a7fe-3db9d262c783": {
+      "text_sha256": "c55346b8706c8a5bc0abb38febed3f7bc7fb124237576d1131ed2516fc8122d0",
+      "dependencies": [
+        [],
+        [],
+        [
+          1
+        ],
+        [],
+        [],
+        [
+          3
+        ],
+        [],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        []
+      ]
+    },
+    "conv-42/synthesis/f7b3f2ef-4294-4112-85d6-7c90f2663f6f": {
+      "text_sha256": "0accec4839c6bddce8632190fed0b18b14f1d6699500430708ba3c1d33ad74ee",
+      "dependencies": [
+        [],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [],
+        [],
+        [
+          5
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          11
+        ],
+        []
+      ]
+    },
+    "conv-48/synthesis/0787ee70-6fd3-463b-82df-4f08da685362": {
+      "text_sha256": "7e16511720b5cff51ab6307bdbf413a02d5d9dd9801cbf0e4842f3daf4d4f84a",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-48/synthesis/0934e52f-f1aa-42bf-ab0c-344484688db7": {
+      "text_sha256": "c65511b72a772b7378e5fdca44c22363870708b5bd0cc777136b7e2342b6abe1",
+      "dependencies": [
+        [],
+        [],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-48/synthesis/0a4d9d2f-1758-4561-bb07-2c6be8d6c5c7": {
+      "text_sha256": "7c4bb3649c83e3ae8529cee5779a1091104f320effa618a0628fe48463d067cd",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-48/synthesis/1e817a84-12b8-4937-a71c-fae56ec41169": {
+      "text_sha256": "066c498adc316b7c196fb0a9dd67ec1c945c235a4517496c357da325502bd81a",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [
+          2
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-48/synthesis/2359c960-1c0c-44b3-a338-588c7cdf1859": {
+      "text_sha256": "b3a8310deea236248b06e13924f9c526792e95ec9981f3670fc0a169694434af",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-48/synthesis/25a1c809-de97-4489-bdbe-dc4505153768": {
+      "text_sha256": "87ac10cac56bbb2f2393255ccc8ed40eb4fe6bfcdc1814d0a8e962ff64c0615a",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-48/synthesis/323ccb2c-ccfe-4d2d-9c9e-03a34b7a8db0": {
+      "text_sha256": "927f25a130b2391d236a957375485ddacdadd286e56a90ffa2a3b06c8dd66596",
+      "dependencies": [
+        [],
+        [
+          0
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          11
+        ],
+        []
+      ]
+    },
+    "conv-48/synthesis/3e4e7184-06ec-42e1-aac9-0a01172eda68": {
+      "text_sha256": "16c05d87b9427a81e6713f64ec397d5ac2fcca510ac3a3574216f81edd11f1e5",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          7
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-48/synthesis/5d053a2f-aede-4338-bafb-601d3e911890": {
+      "text_sha256": "778056e790415fb15c9bb5ec92c9b0ed674c87351500d8c4d9eebb07c8b8590f",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [
+          2
+        ],
+        [],
+        [],
+        [
+          5
+        ],
+        [],
+        [],
+        [
+          8
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          13
+        ],
+        []
+      ]
+    },
+    "conv-48/synthesis/621ee059-0aba-4a2a-b08c-f1aa304a309b": {
+      "text_sha256": "f20611f39a510e1340bbec585f17d8d01995a60746da7bccf3b6dd3b68ac7dd4",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [
+          2
+        ],
+        [],
+        [],
+        [
+          5
+        ],
+        [],
+        [
+          7
+        ],
+        [],
+        []
+      ]
+    },
+    "conv-48/synthesis/65ec310c-df47-41ce-a104-908808df4d41": {
+      "text_sha256": "8711fe7a0340846f3dcac48039da3a9ba7d4cfde6627c6ba8002ddc1ddeea400",
+      "dependencies": [
+        [],
+        [],
+        [
+          1
+        ],
+        [],
+        [],
+        [],
+        [
+          5
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          11
+        ],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-48/synthesis/6845ce15-debc-4922-87b7-c16e09969422": {
+      "text_sha256": "04dc21535362c605b61e93bfda86ebcb79f9ff030cc21966f40da3968ed447c8",
+      "dependencies": [
+        [],
+        [],
+        [
+          1
+        ],
+        [],
+        [
+          3
+        ],
+        [],
+        [
+          5
+        ],
+        [],
+        [
+          7
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          12
+        ],
+        []
+      ]
+    },
+    "conv-48/synthesis/69c67297-3dc0-4cbc-a81a-fe97a179ec62": {
+      "text_sha256": "c41221a78e233053bb0e340cd9adbdbf7b2d3544d40b23b3a8acacbd2f28acc9",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-48/synthesis/6f804118-7a24-4bce-8b1b-eb1cf7d8577f": {
+      "text_sha256": "fffaf1af02443518c10758d31c48a718be1852b98c739626cdae15d92e48ca2f",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          6
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-48/synthesis/7435d81a-1ef6-4407-8235-9fe2f136977b": {
+      "text_sha256": "557a602b7ad75e66b79da7df61715c39316ce70a04be4d9e99ac0eb056e69f9c",
+      "dependencies": [
+        [],
+        [
+          0
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          5
+        ],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-48/synthesis/7591210b-68cc-4654-9967-d7fd8efa0e62": {
+      "text_sha256": "85353312aee93a4721c2e705a4991f29054074b08824577ca5ab044960c56506",
+      "dependencies": [
+        [],
+        [
+          0
+        ],
+        [],
+        [],
+        [
+          3
+        ],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-48/synthesis/7a865e8f-d1c1-4485-8fdd-df726761d103": {
+      "text_sha256": "971f0d2d180a71a523fa1d10c10bbb62038b19fba7269b5908f78204da887586",
+      "dependencies": [
+        [],
+        [
+          0
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-48/synthesis/7d9ee78e-a587-4f9a-ac37-6d0113ada480": {
+      "text_sha256": "a681d43c4180ac7e8fd11779e9f605cad328dd7c74affb8f8a3a6b30711469e6",
+      "dependencies": [
+        [],
+        [
+          0
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          5
+        ],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-48/synthesis/8db1069f-1e66-49a3-800e-cd6a9bc82a05": {
+      "text_sha256": "c4126806fa853b625018ab173bf360d893576c3b082b853b6687ab410f87cf10",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-48/synthesis/ab4f8b72-ef2e-4194-a16f-190d59b7ba4b": {
+      "text_sha256": "552531120f2664e17d0b31754b0028c7c23672a67f4074f0178302f9ddee75d4",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-48/synthesis/be9375dc-9329-460e-873e-b7182d45bb65": {
+      "text_sha256": "27f0583eccf43ffb27380dbea1cd4383da1a046bf057f54b0fb92f0b312e824b",
+      "dependencies": [
+        [],
+        [
+          0
+        ],
+        [],
+        [],
+        [],
+        [
+          4
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-48/synthesis/c0efa106-8e0a-412d-9365-09a550ff863d": {
+      "text_sha256": "5eb2affffa187363bd69fabce4cf5fbe8177ee143b7f8b64e96141cc3c55b806",
+      "dependencies": [
+        [],
+        [],
+        [
+          1
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-48/synthesis/cd894812-a757-4f32-b718-125c25dfed85": {
+      "text_sha256": "437570a4535db8977d6a8a997b3682dab7265bda51447fca05f4dac15a4692eb",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [
+          2
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          11
+        ],
+        [],
+        []
+      ]
+    },
+    "conv-48/synthesis/d3cfd006-8589-47b3-88ad-2bc37b4539df": {
+      "text_sha256": "438a44f2c21c3ee0405363d066d8ab0a548007bb87208fc0015dc7aff5c09368",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [
+          2
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-48/synthesis/d6efe597-db31-470e-8602-68620b0bb9b3": {
+      "text_sha256": "4768bb33680457a965e58895c4a9445eaacf6fd03a93c2f6a901e066a9d72f42",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          5
+        ],
+        [],
+        [
+          7
+        ],
+        [],
+        [],
+        [],
+        [
+          11
+        ],
+        [],
+        []
+      ]
+    },
+    "conv-48/synthesis/dd0ca8fe-3706-4d10-a6a0-f1d7015efccf": {
+      "text_sha256": "0b4f8971d660ec0ca185c5e104d3e0171360d154ea7f2e781abd5caafd0a1ae3",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [
+          2
+        ],
+        [],
+        [
+          4
+        ],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-48/synthesis/e24870e0-9f52-4217-818e-b9ca65e236e9": {
+      "text_sha256": "03f4743844a1fb340a813f2fcfb2fa27a7f881f69c48624a97754944d4568e11",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-48/synthesis/e47ea6f2-777f-4fd4-b63f-9e4275009e91": {
+      "text_sha256": "b900a37faab9184eca6716f6d2aa25e264f18e977f1bc0b203983e4175abdace",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [],
+        [
+          3
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-48/synthesis/ed30dd98-8f5b-4171-a825-2ac49fc3c6bd": {
+      "text_sha256": "458bd8b55c510cd97719ad347fb42dd1f9ef3d032a70c8de6e423b5153a113b5",
+      "dependencies": [
+        [],
+        [],
+        [],
+        [
+          2
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "conv-48/synthesis/f5f79898-0403-4924-8f31-df516de164c9": {
+      "text_sha256": "b59cc397f96cab5b3e0417f12b74d993cf1b04f6f7acb9a89296d152550b7598",
+      "dependencies": [
+        [],
+        [
+          0
+        ],
+        [],
+        [],
+        [
+          3
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          12
+        ],
+        []
+      ]
+    }
+  },
+  "added_edges": [
+    {
+      "parent_id": "conv-48/synthesis/323ccb2c-ccfe-4d2d-9c9e-03a34b7a8db0",
+      "sentence_position": 12,
+      "required_position": 11,
+      "reason": "the photo 指 Deborah 分享的日出照片。"
+    },
+    {
+      "parent_id": "conv-48/synthesis/621ee059-0aba-4a2a-b08c-f1aa304a309b",
+      "sentence_position": 8,
+      "required_position": 7,
+      "reason": "willing to try 缺少要尝试的事，前句说明 Jolene 想尝试正念。"
+    },
+    {
+      "parent_id": "conv-48/synthesis/d3cfd006-8589-47b3-88ad-2bc37b4539df",
+      "sentence_position": 3,
+      "required_position": 2,
+      "reason": "them 和 the values 分别指 Jolene 与伴侣，以及前句列出的价值观。"
+    },
+    {
+      "parent_id": "conv-42/synthesis/09b634fd-dbe8-4075-9486-f90f9028a96f",
+      "sentence_position": 4,
+      "required_position": 1,
+      "reason": "do it again 指 Nate 举办的游戏聚会。时间仍以标题的会话日期为准。"
+    },
+    {
+      "parent_id": "conv-42/synthesis/09b634fd-dbe8-4075-9486-f90f9028a96f",
+      "sentence_position": 6,
+      "required_position": 5,
+      "reason": "the recipe 指 Nate 制作并分享的纯素冰淇淋食谱。"
+    },
+    {
+      "parent_id": "conv-42/synthesis/0a775a46-1ffe-41c1-92f8-fa83bf374786",
+      "sentence_position": 12,
+      "required_position": 9,
+      "reason": "Nate 已点名，前文明确另一位分享甜点的人是 Joanna。"
+    },
+    {
+      "parent_id": "conv-42/synthesis/0a775a46-1ffe-41c1-92f8-fa83bf374786",
+      "sentence_position": 13,
+      "required_position": 12,
+      "reason": "if he tries it 指前句给出的蓝莓椰奶甜点。"
+    },
+    {
+      "parent_id": "conv-42/synthesis/715ed51d-2136-47dc-9b0a-1e5496ce6dfb",
+      "sentence_position": 7,
+      "required_position": 5,
+      "reason": "them 和 he'd had them 指 Nate 的两只龟，前句附近最短的具名证据在第 5 句。"
+    },
+    {
+      "parent_id": "conv-42/synthesis/8449871a-b520-4fba-93cb-fa30b1fe7683",
+      "sentence_position": 9,
+      "required_position": 8,
+      "reason": "its colors and mix-ins 指 Nate 制作的椰奶冰淇淋。"
+    },
+    {
+      "parent_id": "conv-42/synthesis/94abd55f-86c0-4502-978f-c8d0be3712ab",
+      "sentence_position": 11,
+      "required_position": 10,
+      "reason": "exactly that 指 Nate 刚分享的无乳制品冰淇淋食谱。"
+    },
+    {
+      "parent_id": "conv-42/synthesis/9dec5994-1f9a-43a6-9e04-08ee4a2e474d",
+      "sentence_position": 10,
+      "required_position": 9,
+      "reason": "as long as he supports her 需要明确承诺支持她的是 Nate。"
+    },
+    {
+      "parent_id": "conv-42/synthesis/b583cda0-d570-474f-8a5f-8f91a838a59b",
+      "sentence_position": 4,
+      "required_position": 3,
+      "reason": "the room 指前一句介绍的游戏房。"
+    },
+    {
+      "parent_id": "conv-42/synthesis/c7f2a083-75f7-4094-a059-0de12b778f1d",
+      "sentence_position": 3,
+      "required_position": 2,
+      "reason": "them 指 Nate 给换了鱼缸的宠物。"
+    },
+    {
+      "parent_id": "conv-42/synthesis/c7f2a083-75f7-4094-a059-0de12b778f1d",
+      "sentence_position": 6,
+      "required_position": 5,
+      "reason": "the response 指写作小组对 Joanna 展示作品的反馈。"
+    },
+    {
+      "parent_id": "conv-42/synthesis/e8bef209-cb06-48be-83c0-08adf4ee41db",
+      "sentence_position": 6,
+      "required_position": 5,
+      "reason": "them 和 care 指前一句介绍的龟及其照护。"
+    },
+    {
+      "parent_id": "conv-41/synthesis/99544e0d-ce55-467f-ba47-15ae6246e71e",
+      "sentence_position": 3,
+      "required_position": 2,
+      "reason": "the summit 指 John 与同事那次登山的山顶。"
+    },
+    {
+      "parent_id": "conv-41/synthesis/a84aabc2-7672-4e89-9da4-be5d84e5494e",
+      "sentence_position": 3,
+      "required_position": 0,
+      "reason": "the event 指 Maria 帮忙发放餐食的慈善活动。"
+    },
+    {
+      "parent_id": "conv-41/synthesis/f5f1b262-a520-4cea-801c-ce1b8d06823c",
+      "sentence_position": 10,
+      "required_position": 9,
+      "reason": "her words 指 Maria 鼓励 John 继续做志愿服务的话。"
+    }
+  ]
+}
