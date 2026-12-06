@@ -1,0 +1,173 @@
+{
+  "summary": {
+    "date": "2026-12-06",
+    "main": "5cb5f6501c97745d8b022ac98f70e0d927ea4e52",
+    "dependency_version": "phase2-c-development-20261206",
+    "dependency_status": "provisional",
+    "source_map_sha256": "5cd5dfd7feff7a98cef7dbd55fef570f2874a15d9f62de9df512daff67a300ef",
+    "map_parents": 91,
+    "map_sentences": 1144,
+    "map_edges": 161,
+    "questions": 30,
+    "budget": 4096,
+    "variants": {
+      "M": {
+        "min_tokens": 4058,
+        "max_tokens": 4096,
+        "mean_tokens": 4082.5,
+        "total_tokens": 122475
+      },
+      "N": {
+        "min_tokens": 4085,
+        "max_tokens": 4096,
+        "mean_tokens": 4092.2,
+        "total_tokens": 122766
+      },
+      "A": {
+        "min_tokens": 4081,
+        "max_tokens": 4096,
+        "mean_tokens": 4091.13,
+        "total_tokens": 122734
+      },
+      "S1": {
+        "min_tokens": 3150,
+        "max_tokens": 3933,
+        "mean_tokens": 3586.3,
+        "total_tokens": 107589
+      }
+    },
+    "M_N_inputs_unchanged": true,
+    "A_vs_legacy_changed_questions": 21,
+    "A_vs_N_changed_questions": 15,
+    "N_declared_dependency_gap_questions": 15,
+    "N_declared_dependency_gap_edges": 21,
+    "A_declared_dependency_gap_edges": 0,
+    "answer_calls": 0,
+    "judge_calls": 0,
+    "accuracy": null,
+    "unit_tests_passed": 67,
+    "mock_checks": {
+      "1": {
+        "M": {
+          "verified": true,
+          "planned_questions": 1
+        },
+        "N": {
+          "verified": true,
+          "planned_questions": 1
+        },
+        "A": {
+          "verified": true,
+          "planned_questions": 1
+        },
+        "S1": {
+          "verified": true,
+          "planned_questions": 1
+        }
+      },
+      "5": {
+        "M": {
+          "verified": true,
+          "planned_questions": 5
+        },
+        "N": {
+          "verified": true,
+          "planned_questions": 5
+        },
+        "A": {
+          "verified": true,
+          "planned_questions": 5
+        },
+        "S1": {
+          "verified": true,
+          "planned_questions": 5
+        }
+      },
+      "30": {
+        "M": {
+          "verified": true,
+          "planned_questions": 30
+        },
+        "N": {
+          "verified": true,
+          "planned_questions": 30
+        },
+        "A": {
+          "verified": true,
+          "planned_questions": 30
+        },
+        "S1": {
+          "verified": true,
+          "planned_questions": 30
+        }
+      }
+    }
+  },
+  "archive": "reports/artifacts/phase2-d-c-contract-20261206.zip",
+  "bytes": 1274678,
+  "sha256": "845ba1655fdee0cf0204674c003208a75dbdd64343efa8476179e109c1129b47",
+  "files": {
+    "A.inputs.jsonl": {
+      "bytes": 31169,
+      "sha256": "5de757ead255bf87cfb5b5cad810d640b21c586b37b1202fb9ff9fec6f02a1a4"
+    },
+    "README.txt": {
+      "bytes": 714,
+      "sha256": "d46d0058b8505daccbee7cf7f8b4efe3929a37dcc6f390c6d0e40b8228c4451f"
+    },
+    "S1.inputs.jsonl": {
+      "bytes": 20766,
+      "sha256": "792a529c7b6ef8e2ce4043c3244db9a5574e9dd06e6d19becc88d88a04a090a4"
+    },
+    "c-map.json": {
+      "bytes": 39257,
+      "sha256": "5cd5dfd7feff7a98cef7dbd55fef570f2874a15d9f62de9df512daff67a300ef"
+    },
+    "controls/M.inputs.jsonl": {
+      "bytes": 41755,
+      "sha256": "5d723707226ed0d256e029916ad65ceffaeb7c3f54aa9c95a3430d00589c74f5"
+    },
+    "controls/N.inputs.jsonl": {
+      "bytes": 31169,
+      "sha256": "5de757ead255bf87cfb5b5cad810d640b21c586b37b1202fb9ff9fec6f02a1a4"
+    },
+    "controls/bundles.jsonl": {
+      "bytes": 2665787,
+      "sha256": "69e6a85665dfeb7d274058db4723319fe8edd3e22adb133923b928c562deccb4"
+    },
+    "controls/manifest.json": {
+      "bytes": 1148,
+      "sha256": "e6e22328bcc05bbb1dcdbd33e13e610662c27c1f80f455ae5ec3efd41cda89f2"
+    },
+    "controls/trace.json": {
+      "bytes": 906797,
+      "sha256": "a9db440d38e28ef5ebf5cf14b0572fc3c02a9447fcfb3fc6edec9b0939e57e9b"
+    },
+    "dependencies.json": {
+      "bytes": 5494,
+      "sha256": "7ba013e62956cc2207901bf767272b4b80468fb32682aa913e770fca07a996be"
+    },
+    "manifest.json": {
+      "bytes": 1827,
+      "sha256": "6468904db1b0148aa992f74e4a438e39706900a275b2814d8050806025649cdd"
+    },
+    "review-summary.json": {
+      "bytes": 396,
+      "sha256": "2c03dd180e69ea637b9954a3810f052311c840b4175b2019239ea2c317dc7148"
+    },
+    "summary.json": {
+      "bytes": 2253,
+      "sha256": "007012292c104d681cacef9cb8bc1f30735c3ef31fd13205a4103c5628435a8b"
+    },
+    "trace.json": {
+      "bytes": 336569,
+      "sha256": "2d156eedd65b6b0e94cec1a7c0aca7edac95cf08dbd174db9f256d3a7acddb2a"
+    }
+  },
+  "local_run_directory": "output/phase2-d-c-integration-20261206",
+  "integration_reviews": {
+    "D_PR80_merge": "dca1d1e5420310007da7b7e0084630d66f034f2c",
+    "C_PR83_merge": "5cb5f6501c97745d8b022ac98f70e0d927ea4e52",
+    "C_review_id": 6208767096
+  }
+}

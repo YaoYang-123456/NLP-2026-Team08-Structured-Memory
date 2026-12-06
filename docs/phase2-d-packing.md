@@ -79,4 +79,8 @@ python scripts/prepare_d_candidates.py --memory-index <解包后的memory-index.
 
 原生首样包另含全 91 父综合的 1,144 原句和 315 条原型依赖，供 C/E 核对指代、相对日期和过度扩展；审核状态全部保持待核对。完整 30 题缓存、原始响应与数据库继续留在本地。
 
-验证结果及可读取首样见[离线报告](../reports/phase2-d-offline-20261123.md)。
+## 接入 C 开发映射
+
+C 的 #83 已于 2026-12-06 合入 main。使用 `scripts/export_phase2_c_dependencies.py` 将[开发映射](../reports/artifacts/phase2-c-development-dependencies-20261206.json)投影到现有 bundle，再把输出传给 `run_context_packing.py --dependencies`。新版已统一为 0 起始句位，覆盖全部候选综合句，并绑定候选文件指纹。
+
+`phase2-c-development-20261206` 当前为 `provisional`，E 定版后保留原快照、使用新版本复跑。最新 1/5/30 题接入结果和命令见[12 月 6 日复核](../reports/phase2-d-c-integration-20261206.md)；[早期离线报告](../reports/phase2-d-offline-20261123.md)保留原版本记录。
