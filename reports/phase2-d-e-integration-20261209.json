@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-09",
+  "baseline": "1759c11cc73ddaf4c94349d4ee0d869f31c10730",
+  "A_head": "eba84e0f5d960b78715845a3409b76ad1eb69623",
+  "E_head": "0cc731d0bd3eac317877dfb12cba84dacc392088",
+  "scope": "Offline integration checks only; HTTP fixtures are not experiment answers or accuracy results",
+  "network_model_requests": 0,
+  "heldout_model_questions": 0,
+  "checks": [
+    "A frozen manifest and four output hashes reproduced in two directories",
+    "A development labels join to all 30 answer-free questions",
+    "D existing 30-question mock rejected before scoring",
+    "E accepts three F-verified local HTTP fixtures per variant with paired denominators",
+    "Rejected tampered judge saved_result",
+    "Rejected tampered judge request_model",
+    "Rejected tampered judge system_prompt",
+    "Rejected tampered judge returned_model",
+    "Rejected tampered judge finish_reason",
+    "Interrupted answers and judges retain planned denominators and distinguish missing usage from unsent calls"
+  ],
+  "integrated_main": "40354656f751f6a294259aeace5c1d8d9305f385",
+  "regression_tests": {
+    "run": 50,
+    "passed": 50,
+    "skipped": 0
+  },
+  "formal_cli_checked": true,
+  "merged_files_sha256": {
+    "configs/locomo-phase2-heldout.json": "e60f232b2b58dd7658e83775e9b46771232fa528af402077cb82e0e21e5b8bea",
+    "docs/locomo-data-environment.md": "2069a753382583265819fb563927bc66c33715ad0c4a90aa89fe6ffaad4f9975",
+    "reports/phase2-data-isolation.md": "2d78da9789f5f0d858c454ef4de6e2a0b4698dcffee6f6a52d72063a6c0a7fb7",
+    "scripts/prepare_phase2_locomo.py": "8a86b8335be40d6e9f751e02f4d64e529c6f21ca1950bd2aadc903c512480b9f",
+    "tests/test_phase2_locomo.py": "e09fdc64d0627088607b31a8e19f90eb320b48d6e0176bbf0986bf849dd20256",
+    "docs/phase2-e-evaluation.md": "68a1b6177ff791e7dd542f54c9d98c23453d52242afb08cafa7af63a096e45f5",
+    "scripts/evaluate.py": "7ae2f3525dc34923db4a0aee22da4095a04cb196f00043069929d93e1e810439",
+    "scripts/evaluate_phase2.py": "dc0c6bbb5d00eaebc136902dd7b7efe88c34565ea9d287ced841985fdd3fb9f0"
+  }
+}

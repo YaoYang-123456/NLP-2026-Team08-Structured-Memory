@@ -48,4 +48,6 @@ python scripts/run_context_packing.py `
   --tokenizer-cache tmp/phase2-tokenizer --out output/phase2-d-c-selection-new
 ```
 
-[新版调用准备清单](phase2-d-call-plan-20261206.json)已绑定本次 A/S1 输入和 C 映射指纹：A 的 30 次回答、额外 S1 的 30 次分别列出。待 E 定版依赖、修复并验收 #84 评价入口，再由 F 登记实际额度后执行。本轮仅运行离线选择与 mock。
+[新版调用准备清单](phase2-d-call-plan-20261206.json)已绑定本次 A/S1 输入和 C 映射指纹：A 的 30 次回答、额外 S1 的 30 次分别列出。本轮仅运行离线选择与 mock。
+
+12 月 9 日更新：#82 数据准备和 #84 评分入口已合入并完成离线接入检查，见[评分集成记录](phase2-d-e-integration-20261209.md)及[当前调用准备清单](phase2-d-call-plan-20261209.json)。真实回答仍待 E 定版依赖和 F 登记额度。
