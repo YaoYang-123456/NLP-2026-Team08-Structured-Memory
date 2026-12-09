@@ -1,0 +1,49 @@
+{
+  "status": "prepared_not_executed",
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "model": "deepseek-flash",
+  "transmitted_data": "frozen development question and selected derived memory contexts; no reference answers or scoring annotations",
+  "answer_owner": "lanshuheng9-oss",
+  "judge_owner": "onlysonder",
+  "currency_budget": null,
+  "preconditions": [
+    "E review and freeze dependency rules",
+    "register monetary ceiling with F before execute"
+  ],
+  "variants": {
+    "A": {
+      "method": "S2",
+      "variant": "A",
+      "planned_answer_posts": 30,
+      "planned_judge_posts_by_E": 30,
+      "required_for_core": true,
+      "max_output_tokens_per_answer": 512,
+      "cl100k_message_content_tokens": 126615,
+      "input_sha256": "26cfa10141299b785f7ca0c14889c430c360997084c1d0104bab21081fcf55c3"
+    },
+    "S1": {
+      "method": "S1",
+      "variant": "A",
+      "planned_answer_posts": 30,
+      "planned_judge_posts_by_E": 30,
+      "required_for_core": false,
+      "max_output_tokens_per_answer": 512,
+      "cl100k_message_content_tokens": 111470,
+      "input_sha256": "48233e66c17265a9d8bd07a8168ebcdcee0a37e5c82751c4a451a60e2744ba17"
+    }
+  },
+  "actual_answer_posts": 0,
+  "actual_judge_posts": 0,
+  "heldout_questions": 0,
+  "token_boundary": "cl100k content count excludes provider chat framing; not billing usage or an estimate of actual cost",
+  "date": "2026-12-09",
+  "dependency_version": "phase2-c-development-20261206",
+  "dependency_status": "provisional",
+  "source_map_sha256": "5cd5dfd7feff7a98cef7dbd55fef570f2874a15d9f62de9df512daff67a300ef",
+  "evaluation": {
+    "status": "merged_and_offline_verified",
+    "pr": 84,
+    "merge_sha": "40354656f751f6a294259aeace5c1d8d9305f385",
+    "receipt": "reports/phase2-d-e-integration-20261209.json"
+  }
+}
