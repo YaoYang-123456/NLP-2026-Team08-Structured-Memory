@@ -1,0 +1,76 @@
+{
+  "status": "awaiting_shared_bundle_and_dependency_freeze",
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "model": "deepseek-flash",
+  "transmitted_data": "frozen development question and selected derived memory contexts; no reference answers or scoring annotations",
+  "answer_owner": "lanshuheng9-oss",
+  "judge_owner": "onlysonder",
+  "currency_budget": {
+    "currency": "CNY",
+    "ceiling": 3,
+    "scope": "A answers only, frozen development 30 questions",
+    "approved_by": "hycx233",
+    "approved_date": "2026-12-14",
+    "approval_url": "https://github.com/YaoYang-123456/NLP-2026-Team08-Structured-Memory/issues/75#issuecomment-7689518862"
+  },
+  "preconditions": [
+    "E/C freeze dependency rules and record version on #83",
+    "B/D use the same byte-identical bundle and confirm all 30 shared rankings",
+    "Rebuild A with the frozen mapping and shared bundle; replace provisional input hash before execution"
+  ],
+  "variants": {
+    "A": {
+      "method": "S2",
+      "variant": "A",
+      "planned_answer_posts": 30,
+      "planned_judge_posts_by_E": 30,
+      "required_for_core": true,
+      "max_output_tokens_per_answer": 512,
+      "cl100k_message_content_tokens": 126615,
+      "input_sha256": "26cfa10141299b785f7ca0c14889c430c360997084c1d0104bab21081fcf55c3"
+    }
+  },
+  "actual_answer_posts": 0,
+  "actual_judge_posts": 0,
+  "heldout_questions": 0,
+  "token_boundary": "cl100k content count excludes provider chat framing; not billing usage or an estimate of actual cost",
+  "date": "2026-12-15",
+  "dependency_version": "phase2-c-development-20261206",
+  "dependency_status": "provisional",
+  "source_map_sha256": "5cd5dfd7feff7a98cef7dbd55fef570f2874a15d9f62de9df512daff67a300ef",
+  "evaluation": {
+    "status": "merged_and_offline_verified",
+    "pr": 84,
+    "merge_sha": "40354656f751f6a294259aeace5c1d8d9305f385",
+    "receipt": "reports/phase2-d-e-integration-20261209.json"
+  },
+  "excluded_calls": [
+    "S1",
+    "U",
+    "2048-budget runs",
+    "heldout",
+    "retries"
+  ],
+  "preflight_receipt": "reports/phase2-d-preflight-20261215.json",
+  "input_binding_status": "provisional_snapshot_not_authorized_final_inputs",
+  "execution_policy": {
+    "attempts_per_question": 1,
+    "automatic_retries": 0,
+    "failure_or_interruption": "retain records; no rerun under this approval",
+    "cost_accounting": "provider usage and official prices at execution time",
+    "stop_condition": "stop before the next request if it would exceed the CNY 3 ceiling"
+  },
+  "supplementary_inputs": {
+    "S1": {
+      "method": "S1",
+      "variant": "A",
+      "planned_answer_posts": 30,
+      "planned_judge_posts_by_E": 30,
+      "required_for_core": false,
+      "max_output_tokens_per_answer": 512,
+      "cl100k_message_content_tokens": 111470,
+      "input_sha256": "48233e66c17265a9d8bd07a8168ebcdcee0a37e5c82751c4a451a60e2744ba17",
+      "approval_status": "not_in_this_approval"
+    }
+  }
+}
