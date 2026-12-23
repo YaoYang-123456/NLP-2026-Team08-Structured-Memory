@@ -2,6 +2,8 @@
 
 关联 #73、#71、#72、#75。实现采用 B 的 `hybrid_rank` / `render_selection` 和 F 的 `EvidenceBudget`，没有独立计数器、检索器或生成式压缩。
 
+最新进展见 [12 月 17 日共同候选接收与重建](../reports/phase2-d-shared-bundle-20261217.md)与[当前调用清单](../reports/phase2-d-call-plan-20261217.json)。[12 月 15 日核对](../reports/phase2-d-preflight-20261215.md)保留接收前的差异记录。报告中的方法说明见[上下文保留与配对消融](../reports/phase2-d-method.md)。
+
 ## 依赖与范围
 
 任务分支从 main `1a627bb` 创建。B 的 #79 和 F 的 #77（含 Windows 路径修复）现已合入；2026-12-06 已同步 main `7869ad6` 并完成集成复验，见[集成记录](../reports/phase2-d-main-integration-20261206.md)。
