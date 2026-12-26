@@ -83,6 +83,16 @@ python scripts/prepare_d_candidates.py --memory-index <解包后的memory-index.
 
 ## 接入 C 开发映射
 
-C 的 #83 已于 2026-12-06 合入 main。使用 `scripts/export_phase2_c_dependencies.py` 将[开发映射](../reports/artifacts/phase2-c-development-dependencies-20261206.json)投影到现有 bundle，再把输出传给 `run_context_packing.py --dependencies`。新版已统一为 0 起始句位，覆盖全部候选综合句，并绑定候选文件指纹。
+开发集 30 题使用 [12 月 26 日定版映射](../reports/artifacts/phase2-c-development-dependencies-20261226.json)（`phase2-c-development-20261226`，`reviewed`）。复用 [B/D 共享候选](../reports/phase2-d-shared-bundle-20261217.md)，以下路径按实际存放位置替换，输出选新目录。
 
-`phase2-c-development-20261206` 当前为 `provisional`，E 定版后保留原快照、使用新版本复跑。最新 1/5/30 题接入结果和命令见[12 月 6 日复核](../reports/phase2-d-c-integration-20261206.md)；[早期离线报告](../reports/phase2-d-offline-20261123.md)保留原版本记录。
+```powershell
+$bundle = "output/phase2-b-received-20261217/bundle.jsonl"
+$questions = "data/locomo/development.inputs.json"
+$deps = "output/phase2-dev30-deps-20261226.json"
+$selection = "output/phase2-dev30-20261226"
+python scripts/export_phase2_c_dependencies.py --bundle $bundle --map reports/artifacts/phase2-c-development-dependencies-20261226.json --out $deps
+python scripts/run_context_packing.py --bundle $bundle --questions $questions --dependencies $deps --tokenizer-cache data/tokenizer-cache --out $selection
+python scripts/check_phase2_b_alignment.py --bundle $bundle --selection $selection --questions $questions
+```
+
+检查 30 题排序一致、`aligned` 为真，并核对 `controls/M.inputs.jsonl`、`controls/N.inputs.jsonl`、`A.inputs.jsonl` 的 SHA-256 与 [D 登记值](../reports/phase2-d-shared-bundle-20261217.json)一致。[两处修订](../reports/phase2-e-dependency-review-20261221.md)均在本批 69 个候选父综合之外，输入内容保持不变。原有 12 月 6 日映射仅供历史复现。
