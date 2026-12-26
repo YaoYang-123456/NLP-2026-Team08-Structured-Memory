@@ -2,13 +2,13 @@
 
 关联 #73、#71、#72、#75。实现采用 B 的 `hybrid_rank` / `render_selection` 和 F 的 `EvidenceBudget`，没有独立计数器、检索器或生成式压缩。
 
-最新进展见 [12 月 17 日共同候选接收与重建](../reports/phase2-d-shared-bundle-20261217.md)与[当前调用清单](../reports/phase2-d-call-plan-20261217.json)。[12 月 15 日核对](../reports/phase2-d-preflight-20261215.md)保留接收前的差异记录。报告中的方法说明见[上下文保留与配对消融](../reports/phase2-d-method.md)。
+最新进展见 [12 月 26 日 A 开发集真实回答](../reports/phase2-d-real-A-dev30-20261226.md)与[当前调用清单](../reports/phase2-d-call-plan-20261226.json)。[共同候选接收与重建](../reports/phase2-d-shared-bundle-20261217.md)保留前期核对记录。报告中的方法说明见[上下文保留与配对消融](../reports/phase2-d-method.md)。
 
 ## 依赖与范围
 
-任务分支从 main `1a627bb` 创建。B 的 #79 和 F 的 #77（含 Windows 路径修复）现已合入；2026-12-06 已同步 main `7869ad6` 并完成集成复验，见[集成记录](../reports/phase2-d-main-integration-20261206.md)。
+早期实现分支从 main `1a627bb` 创建。B 的 #79 和 F 的 #77（含 Windows 路径修复）已合入；2026-12-06 完成集成复验，见[集成记录](../reports/phase2-d-main-integration-20261206.md)。本轮定版重建和真实运行从 main `9dd16c2` 开始。
 
-当前支持原开发题单/原五条综合的契约，与 B 的入口一致。已补交完整原生 3,712 事件和 91 综合，并以原生事件向量、全会话 dense120/lexical120 并集候选完成固定 1/5/30 题离线验证。综合仍使用每题原五条；C/E 审核后的依赖规则尚待交接。旧原型规则标记 `provisional`，不能视为 C/E 已冻结规则。最新交付见[原生离线报告](../reports/phase2-d-native-20261123.md)。
+当前支持原开发题单/原五条综合的契约，与 B 的入口一致。已补交完整原生 3,712 事件和 91 综合，并以原生事件向量、全会话 dense120/lexical120 并集候选完成固定 1/5/30 题离线验证。综合仍使用每题原五条，正式开发集使用 `phase2-c-development-20261226` 定版依赖。旧 `provisional` 规则保留作历史复现；原生材料见[离线报告](../reports/phase2-d-native-20261123.md)。
 
 ## 选择与消融
 
@@ -84,6 +84,8 @@ python scripts/prepare_d_candidates.py --memory-index <解包后的memory-index.
 ## 接入 C 开发映射
 
 开发集 30 题使用 [12 月 26 日定版映射](../reports/artifacts/phase2-c-development-dependencies-20261226.json)（`phase2-c-development-20261226`，`reviewed`）。复用 [B/D 共享候选](../reports/phase2-d-shared-bundle-20261217.md)，以下路径按实际存放位置替换，输出选新目录。
+
+D 已完成本机定版重建、30/30 排序核对及 A 组 30 次真实回答，见[正式运行记录](../reports/phase2-d-real-A-dev30-20261226.md)。运行前准备保留在[定版核对](../reports/phase2-d-final-preflight-20261226.md)，后续由 E 评分。
 
 ```powershell
 $bundle = "output/phase2-b-received-20261217/bundle.jsonl"
