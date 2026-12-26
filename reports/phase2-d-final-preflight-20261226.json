@@ -54,5 +54,7 @@
     "Configure DEEPSEEK_API_KEY locally",
     "Explicit user approval to transmit frozen questions and selected derived evidence to DeepSeek and incur up to CNY 3"
   ],
-  "auto_review": "Paid execution rejected before process start pending explicit user authorization for external transmission and charges"
+  "auto_review": "Paid execution rejected before process start pending explicit user authorization for external transmission and charges",
+  "stage": "pre_execution_snapshot",
+  "superseded_by": "reports/phase2-d-real-A-dev30-20261226.json"
 }

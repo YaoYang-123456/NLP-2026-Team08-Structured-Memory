@@ -1,5 +1,5 @@
 {
-  "status": "ready_blocked_local_execution",
+  "status": "completed_A_answers_pending_E_scoring",
   "endpoint": "https://api.deepseek.com/chat/completions",
   "model": "deepseek-flash",
   "transmitted_data": "frozen development question and selected derived memory contexts; no reference answers or scoring annotations",
@@ -26,7 +26,7 @@
       "input_sha256": "26cfa10141299b785f7ca0c14889c430c360997084c1d0104bab21081fcf55c3"
     }
   },
-  "actual_answer_posts": 0,
+  "actual_answer_posts": 30,
   "actual_judge_posts": 0,
   "heldout_questions": 0,
   "token_boundary": "cl100k content count excludes provider chat framing; not billing usage or an estimate of actual cost",
@@ -76,10 +76,7 @@
     "matching_rankings": 30
   },
   "dependencies_sha256": "429a5659bbbe9afeaf2eca50460ac656ff314426962bf99f0b4dc611611163e2",
-  "local_execution_gates": [
-    "Configure DEEPSEEK_API_KEY locally",
-    "Explicit user approval to transmit frozen questions and selected derived evidence to DeepSeek and incur up to CNY 3"
-  ],
+  "local_execution_gates": [],
   "pricing_snapshot": {
     "date": "2026-12-26",
     "source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
@@ -96,5 +93,17 @@
     "path": "output/phase2-d-final-20261226/execute_A.py",
     "sha256": "7bd305ebc5ff96ea30cab7b96461e4f99fd96066a020afb250af9738a23425d8",
     "offline_guard_tests_passed": 4
-  }
+  },
+  "user_data_transmission_authorized": true,
+  "actual_run_id": "26621aa0-6ff1-4b24-8004-2abd587e97ab",
+  "actual_usage": {
+    "prompt_tokens": 128182,
+    "completion_tokens": 1015,
+    "total_tokens": 129197,
+    "prompt_cache_hit_tokens": 62462,
+    "prompt_cache_miss_tokens": 65720
+  },
+  "calculated_cost_cny": "0.07102924",
+  "execution_report": "reports/phase2-d-real-A-dev30-20261226.json",
+  "authorization_note": "User explicitly agreed in this chat to 30 frozen questions and selected derived evidence sent to the official DeepSeek API, once each, up to CNY 3."
 }
