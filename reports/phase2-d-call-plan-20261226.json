@@ -1,0 +1,100 @@
+{
+  "status": "ready_blocked_local_execution",
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "model": "deepseek-flash",
+  "transmitted_data": "frozen development question and selected derived memory contexts; no reference answers or scoring annotations",
+  "answer_owner": "lanshuheng9-oss",
+  "judge_owner": "onlysonder",
+  "currency_budget": {
+    "currency": "CNY",
+    "ceiling": 3,
+    "scope": "A answers only, frozen development 30 questions",
+    "approved_by": "hycx233",
+    "approved_date": "2026-12-14",
+    "approval_url": "https://github.com/YaoYang-123456/NLP-2026-Team08-Structured-Memory/issues/75#issuecomment-7689518862"
+  },
+  "preconditions": [],
+  "variants": {
+    "A": {
+      "method": "S2",
+      "variant": "A",
+      "planned_answer_posts": 30,
+      "planned_judge_posts_by_E": 30,
+      "required_for_core": true,
+      "max_output_tokens_per_answer": 512,
+      "cl100k_message_content_tokens": 126615,
+      "input_sha256": "26cfa10141299b785f7ca0c14889c430c360997084c1d0104bab21081fcf55c3"
+    }
+  },
+  "actual_answer_posts": 0,
+  "actual_judge_posts": 0,
+  "heldout_questions": 0,
+  "token_boundary": "cl100k content count excludes provider chat framing; not billing usage or an estimate of actual cost",
+  "date": "2026-12-26",
+  "dependency_version": "phase2-c-development-20261226",
+  "dependency_status": "reviewed",
+  "source_map_sha256": "49bdc8cb35988c4857ac183238a0934b6892984caee4a4f37f2e9e28c7066f0e",
+  "evaluation": {
+    "status": "merged_and_offline_verified",
+    "pr": 84,
+    "merge_sha": "40354656f751f6a294259aeace5c1d8d9305f385",
+    "receipt": "reports/phase2-d-e-integration-20261209.json"
+  },
+  "excluded_calls": [
+    "S1",
+    "U",
+    "2048-budget runs",
+    "heldout",
+    "retries"
+  ],
+  "preflight_receipt": "reports/phase2-d-final-preflight-20261226.json",
+  "input_binding_status": "frozen_shared_bundle_and_reviewed_dependencies_verified",
+  "execution_policy": {
+    "attempts_per_question": 1,
+    "automatic_retries": 0,
+    "failure_or_interruption": "retain records; no rerun under this approval",
+    "cost_accounting": "provider usage and official prices at execution time",
+    "stop_condition": "stop before the next request if it would exceed the CNY 3 ceiling"
+  },
+  "supplementary_inputs": {
+    "S1": {
+      "method": "S1",
+      "variant": "A",
+      "planned_answer_posts": 30,
+      "planned_judge_posts_by_E": 30,
+      "required_for_core": false,
+      "max_output_tokens_per_answer": 512,
+      "cl100k_message_content_tokens": 111470,
+      "input_sha256": "48233e66c17265a9d8bd07a8168ebcdcee0a37e5c82751c4a451a60e2744ba17",
+      "approval_status": "not_in_this_approval"
+    }
+  },
+  "shared_bundle": {
+    "status": "frozen_and_rebuilt",
+    "sha256": "93e8fee1e30af3152c9fd6eecfc32df2d947edd85c621c58f369cff7d60cc01a",
+    "bytes": 77792465,
+    "matching_rankings": 30
+  },
+  "dependencies_sha256": "429a5659bbbe9afeaf2eca50460ac656ff314426962bf99f0b4dc611611163e2",
+  "local_execution_gates": [
+    "Configure DEEPSEEK_API_KEY locally",
+    "Explicit user approval to transmit frozen questions and selected derived evidence to DeepSeek and incur up to CNY 3"
+  ],
+  "pricing_snapshot": {
+    "date": "2026-12-26",
+    "source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+    "currency": "CNY",
+    "peak_per_million": {
+      "cache_hit": 0.04,
+      "cache_miss": 2,
+      "output": 8
+    },
+    "conservative_batch_forecast_cny": "1.123492",
+    "forecast_method": "UTF-8 request bytes plus 2048 framing-token reserve per question; all cache misses and 512 output tokens at peak rates; not billing usage"
+  },
+  "launcher": {
+    "path": "output/phase2-d-final-20261226/execute_A.py",
+    "sha256": "7bd305ebc5ff96ea30cab7b96461e4f99fd96066a020afb250af9738a23425d8",
+    "offline_guard_tests_passed": 4
+  }
+}

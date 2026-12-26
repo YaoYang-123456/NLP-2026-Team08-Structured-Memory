@@ -85,6 +85,8 @@ python scripts/prepare_d_candidates.py --memory-index <解包后的memory-index.
 
 开发集 30 题使用 [12 月 26 日定版映射](../reports/artifacts/phase2-c-development-dependencies-20261226.json)（`phase2-c-development-20261226`，`reviewed`）。复用 [B/D 共享候选](../reports/phase2-d-shared-bundle-20261217.md)，以下路径按实际存放位置替换，输出选新目录。
 
+D 已完成本机定版重建、30/30 排序核对及 A 模拟请求重建，见[定版执行准备](../reports/phase2-d-final-preflight-20261226.md)与[当前调用清单](../reports/phase2-d-call-plan-20261226.json)。
+
 ```powershell
 $bundle = "output/phase2-b-received-20261217/bundle.jsonl"
 $questions = "data/locomo/development.inputs.json"
