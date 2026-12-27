@@ -1,19 +1,22 @@
-"""Plan, checkpoint and assemble C's three complete development conversations.
+"""Plan, checkpoint and assemble one frozen split of complete conversations.
 
-Only A's hash-verified development.conversations.json is an extraction input.
+Only A's hash-verified conversation file is an extraction input.
 No raw dataset, questions, labels, evidence or summaries are opened here.
 """
 import argparse
+from collections import Counter
 import hashlib
 import json
 from pathlib import Path
 import re
+import shutil
 from types import SimpleNamespace
 
 from structmem_build import (UPSTREAM_REV, build, prepare_session, read_json,
                             sha256, validate_prepared, write_json)
 
 DEVELOPMENT = ["conv-48", "conv-42", "conv-41"]
+CONFIGS = Path(__file__).resolve().parents[1] / "configs"
 
 
 def exact_write(path, value):
@@ -28,18 +31,30 @@ def exact_write(path, value):
         stream.write(content)
 
 
-def load_development(data_path, selection_path):
+def load_conversations(data_path, selection_path):
     data_path = Path(data_path).resolve()
-    if data_path.name != "development.conversations.json":
-        raise ValueError("Only development.conversations.json may be used")
     selection = read_json(selection_path)
+    if data_path.name == "heldout.conversations.json":
+        # The phase 2 manifest pins the phase 1 file containing the LightMem revision.
+        original = CONFIGS / "locomo-smoke.json"
+        upstream = read_json(original)
+        if (selection != read_json(CONFIGS / "locomo-phase2-heldout.json") or
+                selection["phase1_manifest_sha256"] != sha256(original) or
+                selection["splits"] != upstream["splits"]):
+            raise ValueError("Held-out manifest differs from the frozen split")
+        split, key = "heldout", "model/heldout.conversations.json"
+    elif data_path.name == "development.conversations.json":
+        split, key = "development", data_path.name
+        upstream = selection
+    else:
+        raise ValueError("Expected a frozen development or held-out conversation file")
     if (selection["splits"]["development"] != DEVELOPMENT or
-            selection["lightmem"]["revision"] != UPSTREAM_REV):
-        raise ValueError("Development split/upstream differs from A's handoff")
-    if sha256(data_path) != selection["output_sha256"][data_path.name]:
-        raise ValueError("Development conversation file hash differs from A's freeze")
+            upstream.get("lightmem", {}).get("revision") != UPSTREAM_REV):
+        raise ValueError("Split/upstream differs from A's handoff")
+    if sha256(data_path) != selection["output_sha256"].get(key):
+        raise ValueError("Conversation file hash differs from A's freeze")
     rows = read_json(data_path)
-    if not isinstance(rows, list) or [row.get("sample_id") for row in rows] != DEVELOPMENT:
+    if not isinstance(rows, list) or [row.get("sample_id") for row in rows] != selection["splits"][split]:
         raise ValueError("Unexpected conversation IDs/order")
     for row in rows:
         if set(row) != {"sample_id", "conversation"}:
@@ -59,14 +74,14 @@ def load_development(data_path, selection_path):
                 seen.add(message["dia_id"])
         if not session_keys or set(conversation) != expected:
             raise ValueError("Unexpected conversation fields, summary, or missing timestamp")
-    return rows
+    return split, rows
 
 
 def make_plan(data_path, selection_path, profile_path, destination):
-    rows = load_development(data_path, selection_path)
+    split, rows = load_conversations(data_path, selection_path)
     profile = read_json(profile_path)
     if profile.get("normalize_embeddings") is not True or profile["embedding_dims"] != 384:
-        raise ValueError("Development profile must use normalized 384-dimensional embeddings")
+        raise ValueError("Build profile must use normalized 384-dimensional embeddings")
     destination = Path(destination).resolve()
     sessions = []
     for row in rows:
@@ -78,7 +93,7 @@ def make_plan(data_path, selection_path, profile_path, destination):
             sessions.append({"sample_id": row["sample_id"], "session_number": number,
                              "input": relative, "message_count": len(prepared["messages"]),
                              "prepared": prepared})
-    plan = {"schema_version": 1, "development": DEVELOPMENT,
+    plan = {"schema_version": 1, split: [row["sample_id"] for row in rows],
             "source": str(Path(data_path).resolve()), "source_sha256": sha256(data_path),
             "selection_config": str(Path(selection_path).resolve()),
             "selection_sha256": sha256(selection_path), "upstream_revision": UPSTREAM_REV,
@@ -98,11 +113,13 @@ def validate_plan(plan_path):
     plan_path = Path(plan_path).resolve()
     plan = read_json(plan_path)
     root = plan_path.parent
-    if plan["development"] != DEVELOPMENT or plan["upstream_revision"] != UPSTREAM_REV:
-        raise ValueError("Invalid plan identity")
     if sha256(plan["selection_config"]) != plan["selection_sha256"]:
         raise ValueError("Selection config changed")
-    rows = load_development(plan["source"], plan["selection_config"])
+    split, rows = load_conversations(plan["source"], plan["selection_config"])
+    if (plan["upstream_revision"] != UPSTREAM_REV or
+            set(plan).intersection({"heldout", "development"}) != {split} or
+            plan[split] != [row["sample_id"] for row in rows]):
+        raise ValueError("Invalid plan identity")
     if sha256(plan["source"]) != plan["source_sha256"] or read_json(root / "profile.json") != plan["profile"]:
         raise ValueError("Plan source/profile changed")
     expected_sessions = [(row["sample_id"], number) for row in rows
@@ -117,8 +134,10 @@ def validate_plan(plan_path):
             raise ValueError("Prepared input path/hash changed")
         prepared = read_json(path)
         validate_prepared(prepared)
-        if prepared["sample_id"] != session["sample_id"] or prepared["session_id"] != f"session_{session['session_number']}":
-            raise ValueError("Session identity changed")
+        if (prepared["sample_id"] != session["sample_id"] or
+                prepared["session_id"] != f"session_{session['session_number']}" or
+                len(prepared["messages"]) != session["message_count"]):
+            raise ValueError("Session identity or message count changed")
         if prepared != prepare_session(rows, session["sample_id"], session["session_number"]):
             raise ValueError("Prepared input differs from A's source conversation")
     return root, plan
@@ -154,8 +173,8 @@ def run_plan(args):
     if args.limit < 0:
         raise ValueError("Session limit cannot be negative")
     root, plan = validate_plan(args.plan)
-    if args.conversation and args.conversation not in DEVELOPMENT:
-        raise ValueError("Conversation outside frozen development split")
+    if args.conversation is not None and args.conversation not in plan.get("heldout", DEVELOPMENT):
+        raise ValueError("Conversation outside frozen split")
     import tiktoken
     encoder = tiktoken.get_encoding("o200k_base")
     # Preflight all sessions before the first paid call.
@@ -212,13 +231,43 @@ def collect_conversation(root, plan, sample_id):
     return records
 
 
+def write_heldout_receipt(root, plan, destination, groups, plan_hash):
+    """Keep the same private source and checkpoint layout as the original C-to-D handoff."""
+    checkpoints = []
+    for session in plan["sessions"]:
+        sid = session["sample_id"]
+        source = root / session["input"]
+        target = destination / "inputs" / sid / source.name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
+        summary = read_json(completed_attempt(root, session) / "summary.json")
+        checkpoints.append({k: summary[k] for k in ("sample_id", "session_id", "input_sha256",
+                                                    "entry_count", "memories_sha256")})
+    conversations = {}
+    for sid, records in groups.items():
+        sessions = [s for s in plan["sessions"] if s["sample_id"] == sid]
+        conversations[sid] = {
+            "session_count": len(sessions), "message_count": sum(s["message_count"] for s in sessions),
+            "entry_count": len(records), "entry_types": dict(Counter(p["payload"]["entry_type"] for p in records)),
+            "source_messages_referenced": len({p["payload"]["source_key"] for p in records})}
+    write_json(destination / "run-record.json", {
+        "source_sha256": plan["source_sha256"], "plan_sha256": plan_hash,
+        "upstream_revision": plan["upstream_revision"], "synthetic": False, "execution": "live",
+        "planned_sessions": plan["session_count"], "completed_sessions": len(checkpoints),
+        "entry_count": sum(map(len, groups.values())), "conversations": conversations,
+        "checkpoints": checkpoints})
+    write_json(destination / "files.sha256.json", {
+        p.relative_to(destination).as_posix(): sha256(p) for p in sorted(destination.rglob("*")) if p.is_file()})
+
+
 def assemble(args):
     from qdrant_client import QdrantClient, models
     root, plan = validate_plan(args.plan)
     # Check all selected conversations before writing any assembled output.
-    selected = [args.conversation] if args.conversation else DEVELOPMENT
-    if any(cid not in DEVELOPMENT for cid in selected):
-        raise ValueError("Conversation outside development split")
+    allowed = plan.get("heldout", DEVELOPMENT)
+    selected = [args.conversation] if args.conversation is not None else allowed
+    if any(cid not in allowed for cid in selected):
+        raise ValueError("Conversation outside frozen split")
     groups = {cid: collect_conversation(root, plan, cid) for cid in selected}
     destination = Path(args.output).resolve()
     destination.mkdir(parents=True, exist_ok=False)
@@ -248,9 +297,14 @@ def assemble(args):
         finally:
             reopened.close()
         results[cid] = {"collection": collection, "entry_count": len(records), "disk_readback_verified": True}
-    write_json(destination / "handoff.json", {"status": "success", "plan_sha256": sha256(args.plan),
-               "profile": plan["profile"], "conversations": results,
-               "method_difference": "No compression/topic segmentation; requires team acceptance before formal S2 comparison"})
+    plan_hash = sha256(args.plan)
+    method = ("No compression/topic segmentation; same session extraction as development"
+              if "heldout" in plan else
+              "No compression/topic segmentation; requires team acceptance before formal S2 comparison")
+    write_json(destination / "handoff.json", {"status": "success", "plan_sha256": plan_hash,
+               "profile": plan["profile"], "conversations": results, "method_difference": method})
+    if "heldout" in plan and args.conversation is None:
+        write_heldout_receipt(root, plan, destination, groups, plan_hash)
     return results
 
 
@@ -267,12 +321,12 @@ def main():
     run.add_argument("--upstream", required=True)
     run.add_argument("--embedding-model", required=True)
     run.add_argument("--env-file", default=".env")
-    run.add_argument("--conversation", choices=DEVELOPMENT)
+    run.add_argument("--conversation")
     run.add_argument("--limit", type=int, default=0, help="Build at most N new sessions; zero means all")
     run.add_argument("--retry-failed", action="store_true")
     finish = sub.add_parser("assemble")
     finish.add_argument("--plan", required=True)
-    finish.add_argument("--conversation", choices=DEVELOPMENT)
+    finish.add_argument("--conversation")
     finish.add_argument("--output", required=True)
     args = parser.parse_args()
     if args.command == "plan":
