@@ -1,0 +1,215 @@
+{
+  "status": "all_181_synthesis_calls_verified",
+  "batch": "phase2-d-heldout-synthesis-20261227",
+  "planned_windows": 181,
+  "attempted_requests": 181,
+  "successful_windows": 181,
+  "failed_requests": 0,
+  "unattempted_windows": 0,
+  "automatic_retries": 0,
+  "calls_with_complete_usage": 181,
+  "calls_sha256": "345c1e2213f575d6d7db914ac12b174bc800cd70424e12a3b00df59d4b2e82dc",
+  "run_manifest_sha256": "b6882510c27fbcc39b0f715774bc6c2ba90483264c91821d89203aa4ef9d6b29",
+  "launcher_sha256": "becc6a514d5e88951b3dcaa33a8257b6e7b618546b685638537558d896967d0c",
+  "started_utc": "2026-12-27T11:23:37.953812+00:00",
+  "finished_utc": "2026-12-27T11:30:41.499182+00:00",
+  "wall_seconds": 423.54537,
+  "sum_call_seconds": 422.4394666001317,
+  "returned_models": {
+    "deepseek-flash": 181
+  },
+  "usage": {
+    "prompt_tokens": 599862,
+    "completion_tokens": 81688,
+    "total_tokens": 681550,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 599862
+  },
+  "calculated_cost_cny": "0.926614",
+  "peak_upper_cost_cny": "1.853228",
+  "currency_ceiling_cny": "3",
+  "pricing_url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+  "cost_basis": "2026-12-27 Sunday offpeak provider usage; account invoice not fetched",
+  "by_conversation": {
+    "conv-49": {
+      "calls": 25,
+      "usage": {
+        "prompt_tokens": 80270,
+        "completion_tokens": 11093,
+        "total_tokens": 91363,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 80270
+      },
+      "cost_cny": "0.124642"
+    },
+    "conv-44": {
+      "calls": 28,
+      "usage": {
+        "prompt_tokens": 101427,
+        "completion_tokens": 12559,
+        "total_tokens": 113986,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 101427
+      },
+      "cost_cny": "0.151663"
+    },
+    "conv-47": {
+      "calls": 31,
+      "usage": {
+        "prompt_tokens": 97319,
+        "completion_tokens": 13732,
+        "total_tokens": 111051,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 97319
+      },
+      "cost_cny": "0.152247"
+    },
+    "conv-50": {
+      "calls": 30,
+      "usage": {
+        "prompt_tokens": 95505,
+        "completion_tokens": 13299,
+        "total_tokens": 108804,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 95505
+      },
+      "cost_cny": "0.148701"
+    },
+    "conv-43": {
+      "calls": 29,
+      "usage": {
+        "prompt_tokens": 94738,
+        "completion_tokens": 13134,
+        "total_tokens": 107872,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 94738
+      },
+      "cost_cny": "0.147274"
+    },
+    "conv-26": {
+      "calls": 19,
+      "usage": {
+        "prompt_tokens": 64874,
+        "completion_tokens": 8809,
+        "total_tokens": 73683,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 64874
+      },
+      "cost_cny": "0.100110"
+    },
+    "conv-30": {
+      "calls": 19,
+      "usage": {
+        "prompt_tokens": 65729,
+        "completion_tokens": 9062,
+        "total_tokens": 74791,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 65729
+      },
+      "cost_cny": "0.101977"
+    }
+  },
+  "received_source_files_unchanged": true,
+  "verification": {
+    "fixed_request_identity_and_order": true,
+    "raw_response_prediction_binding": true,
+    "raw_response_usage_binding": true,
+    "unique_provider_response_ids": true,
+    "budget_ledger_binding": true
+  },
+  "authorization": "User explicitly agreed in this chat to 181 heldout native synthesis calls to the official DeepSeek API, once per window, up to CNY 3.",
+  "proposal_sha256": {
+    "conv-49": "540dca2a49490d5ab0fd8145d56bc2b430af7edcf6c2cac11d342ea52b493354",
+    "conv-44": "90b370f1b5faddd22d1591e9784f5f909c247df13c8a9883b83da7641ed97c04",
+    "conv-47": "2828b9c4b573f1acc2f84a906b5aa713f3de036276637e58de813ffe637010ed",
+    "conv-50": "7b5bc81180999188ea2ceb76d1f3eb0aebc56ff48029a9c1c01a1f24121b3d9e",
+    "conv-43": "734d0485664cb29790d33ce51fe7272984e46dca08dc3d4f0e2144aa7a22f7a6",
+    "conv-26": "a706c9911db1f0f0febe5ee430b5d6708b54242056f49c7965ee064e69215c83",
+    "conv-30": "e58d1adecc020ce1aecc2d610fb205c5b1439790dfb70ec4b11127d8aa040f5d"
+  },
+  "memory": {
+    "schema_version": "phase2-native-memory-handoff-v1",
+    "split": "heldout",
+    "synthetic": false,
+    "source_conversations_sha256": "41ed4cb4504c3c422e2b71975e84a21f539d27f02e66f09026a26bc7743202a2",
+    "source_event_zip_sha256": "1701953fc3592f37d457367a1e131f5cafa792091ca373009b05a8f2330d915a",
+    "counts": {
+      "conv-49": {
+        "events": 927,
+        "syntheses": 25,
+        "sentences": 337,
+        "event_sha256": "9ef9342cf135f7b7a6f0766986c00532fd447b267b18b65e15360881d34377e8",
+        "synthesis_sha256": "416c551e6fc5cc0f976364cd249182c93204c4b5ad5a9b6394c42bbe91c1e779"
+      },
+      "conv-44": {
+        "events": 1199,
+        "syntheses": 28,
+        "sentences": 404,
+        "event_sha256": "dd4e1741c75cc414b16beabe31e467cda8adf6e76161e581f22ae3efa91fef0a",
+        "synthesis_sha256": "b0452254d3165c1ca828882298c7630c05ba5c62d8c91c9f271225a6a2c30ff3"
+      },
+      "conv-47": {
+        "events": 1177,
+        "syntheses": 31,
+        "sentences": 467,
+        "event_sha256": "82b20cf2d0dfe01a74b1ce8b24db90a5a17956f74bbf006527d053a8d0451818",
+        "synthesis_sha256": "2285968b24a57debd0c6a02d1e73cfac4f0b5e306167ff643428350985075a87"
+      },
+      "conv-50": {
+        "events": 996,
+        "syntheses": 30,
+        "sentences": 404,
+        "event_sha256": "70e631ed931c1957332334d58aa4229dc4020eb6a03ccaf068ef924853b00d87",
+        "synthesis_sha256": "9cf2d9afb56c6e1079a52e6a175bee4a5fdef87d119a66d112e5bc508dc59606"
+      },
+      "conv-43": {
+        "events": 1146,
+        "syntheses": 29,
+        "sentences": 442,
+        "event_sha256": "71e910c0a2bbdcfea5df37da27af8070b9bbf17c9a1070823a7de61357346944",
+        "synthesis_sha256": "92e8b09c89ff2051bc8b14b0704ff432d0eb38637cc3d8965f721d9bcec61473"
+      },
+      "conv-26": {
+        "events": 770,
+        "syntheses": 19,
+        "sentences": 287,
+        "event_sha256": "7c5303c81e99e7cb6a6c309ab2a6e321a462106a94834dadfac9bb75dc579a07",
+        "synthesis_sha256": "34f6bb460780c60cfffa3dc41c6bb4b82b0edfcc2ae2e19d9109f98c8d08e0a7"
+      },
+      "conv-30": {
+        "events": 721,
+        "syntheses": 19,
+        "sentences": 283,
+        "event_sha256": "09194b0d29c90c1b20375566f786473421ad5d6cd3f1757f5b94a60c5de14cfa",
+        "synthesis_sha256": "49838c0f6a90b50ba9b649c8afcb5b4988594ae27d90a8a2a7ff8e605b9d8292"
+      }
+    },
+    "events": 6936,
+    "syntheses": 181,
+    "sentences": 2624,
+    "event_vectors_reencoded": false,
+    "max_qdrant_readback_vector_delta": 1.9752049912336034e-08,
+    "event_payload_changes": [
+      "consolidated",
+      "consolidation_time"
+    ],
+    "dependency_status": "pending_C_mapping",
+    "usage": {
+      "prompt_tokens": 599862,
+      "completion_tokens": 81688,
+      "total_tokens": 681550,
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 599862
+    },
+    "calculated_synthesis_cost_cny": "0.926614",
+    "archive_name": "Team08-D-to-BC-heldout-native-memory-20261227.zip",
+    "archive_bytes": 28486357,
+    "archive_sha256": "897c362e34c2f49debfe33cf5c8a1c005bc2e3570618c7e9009f32b0084e1437",
+    "member_count": 22,
+    "memory_index_sha256": "70675b3099e1659c47b1c802375c9948793b09c9b2eb186319117be2ef1b8bbe",
+    "sentence_index_sha256": "5aca29c53d14dcbd7bf32219e52b364955452713b1db998e196ce2f4019d3927",
+    "received_files_unchanged": true,
+    "archive_fresh_extraction_verified": true,
+    "portable_memory_index_verified": true
+  }
+}
