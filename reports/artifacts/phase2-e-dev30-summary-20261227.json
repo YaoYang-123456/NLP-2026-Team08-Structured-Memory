@@ -9,7 +9,7 @@
   },
   "judgment_metadata": {
     "adjudicator": "deepseek-flash",
-    "status": "completed_with_failures",
+    "status": "complete",
     "endpoint": "https://api.deepseek.com/chat/completions",
     "temperature": 0,
     "top_p": 1,
@@ -21,7 +21,16 @@
       "N": "e138dedb-266b-4c42-9d8e-0deeb5df6fa3",
       "A": "26621aa0-6ff1-4b24-8004-2abd587e97ab"
     },
-    "started_utc": "2026-12-27T08:10:45.071831+00:00"
+    "started_utc": "2026-12-27T08:10:45.071831+00:00",
+    "supplemental_retry_batch": {
+      "authorized_limit": 5,
+      "planned_calls": 5,
+      "started_utc": "2026-12-27T08:42:28.197594+00:00",
+      "reason": "one additional attempt for each initial URLError after user reported team-lead authorization",
+      "automatic_retries_per_call": 0,
+      "finished_utc": "2026-12-27T08:42:30.833153+00:00",
+      "remaining_unscored_items": 0
+    }
   },
   "adjudication_metadata": null,
   "support_annotations_sha256": "1ceadec567212eaf9b8b97655ccffb6f3fbaa0e28b1cca4b60df6672545047d0",
@@ -30,17 +39,16 @@
     "M": {
       "run_id": "c9b11d4a-f1bd-4d91-8aab-e0c96ea35198",
       "planned": 30,
-      "scored": 29,
-      "correct": 22,
-      "accuracy_on_scored": 0.7586206896551724,
-      "correct_over_planned": 0.7333333333333333,
-      "scoring_coverage": 0.9666666666666667,
+      "scored": 30,
+      "correct": 23,
+      "accuracy_on_scored": 0.7666666666666667,
+      "correct_over_planned": 0.7666666666666667,
+      "scoring_coverage": 1.0,
       "generation_statuses": {
         "ok": 30
       },
       "judge_statuses": {
-        "scored": 29,
-        "judge_failed": 1
+        "scored": 30
       },
       "abstentions": 2,
       "ordinary_wrong": 5,
@@ -67,29 +75,29 @@
         "calls_without_usage": 0
       },
       "judge_usage": {
-        "prompt_tokens": 5266,
-        "prompt_tokens_calls_with_value": 29,
-        "prompt_tokens_calls_without_value": 1,
-        "completion_tokens": 29,
-        "completion_tokens_calls_with_value": 29,
-        "completion_tokens_calls_without_value": 1,
-        "total_tokens": 5295,
-        "total_tokens_calls_with_value": 29,
-        "total_tokens_calls_without_value": 1,
+        "prompt_tokens": 5427,
+        "prompt_tokens_calls_with_value": 30,
+        "prompt_tokens_calls_without_value": 0,
+        "completion_tokens": 30,
+        "completion_tokens_calls_with_value": 30,
+        "completion_tokens_calls_without_value": 0,
+        "total_tokens": 5457,
+        "total_tokens_calls_with_value": 30,
+        "total_tokens_calls_without_value": 0,
         "prompt_cache_hit_tokens": 0,
-        "prompt_cache_hit_tokens_calls_with_value": 29,
-        "prompt_cache_hit_tokens_calls_without_value": 1,
-        "prompt_cache_miss_tokens": 5266,
-        "prompt_cache_miss_tokens_calls_with_value": 29,
-        "prompt_cache_miss_tokens_calls_without_value": 1,
+        "prompt_cache_hit_tokens_calls_with_value": 30,
+        "prompt_cache_hit_tokens_calls_without_value": 0,
+        "prompt_cache_miss_tokens": 5427,
+        "prompt_cache_miss_tokens_calls_with_value": 30,
+        "prompt_cache_miss_tokens_calls_without_value": 0,
         "planned_calls": 30,
         "attempted_calls": 30,
         "unattempted_calls": 0,
-        "calls_with_usage": 29,
-        "calls_without_usage": 1
+        "calls_with_usage": 30,
+        "calls_without_usage": 0
       },
       "sum_answer_call_seconds": 19.66160780001519,
-      "sum_judge_call_seconds": 23.149231954826973,
+      "sum_judge_call_seconds": 18.73101774684619,
       "by_category": {
         "1": {
           "planned": 8,
@@ -155,17 +163,16 @@
         },
         "2": {
           "planned": 8,
-          "scored": 7,
-          "correct": 7,
+          "scored": 8,
+          "correct": 8,
           "accuracy_on_scored": 1.0,
-          "correct_over_planned": 0.875,
-          "scoring_coverage": 0.875,
+          "correct_over_planned": 1.0,
+          "scoring_coverage": 1.0,
           "generation_statuses": {
             "ok": 8
           },
           "judge_statuses": {
-            "judge_failed": 1,
-            "scored": 7
+            "scored": 8
           },
           "abstentions": 0,
           "ordinary_wrong": 0,
@@ -192,29 +199,29 @@
             "calls_without_usage": 0
           },
           "judge_usage": {
-            "prompt_tokens": 1225,
-            "prompt_tokens_calls_with_value": 7,
-            "prompt_tokens_calls_without_value": 1,
-            "completion_tokens": 7,
-            "completion_tokens_calls_with_value": 7,
-            "completion_tokens_calls_without_value": 1,
-            "total_tokens": 1232,
-            "total_tokens_calls_with_value": 7,
-            "total_tokens_calls_without_value": 1,
+            "prompt_tokens": 1386,
+            "prompt_tokens_calls_with_value": 8,
+            "prompt_tokens_calls_without_value": 0,
+            "completion_tokens": 8,
+            "completion_tokens_calls_with_value": 8,
+            "completion_tokens_calls_without_value": 0,
+            "total_tokens": 1394,
+            "total_tokens_calls_with_value": 8,
+            "total_tokens_calls_without_value": 0,
             "prompt_cache_hit_tokens": 0,
-            "prompt_cache_hit_tokens_calls_with_value": 7,
-            "prompt_cache_hit_tokens_calls_without_value": 1,
-            "prompt_cache_miss_tokens": 1225,
-            "prompt_cache_miss_tokens_calls_with_value": 7,
-            "prompt_cache_miss_tokens_calls_without_value": 1,
+            "prompt_cache_hit_tokens_calls_with_value": 8,
+            "prompt_cache_hit_tokens_calls_without_value": 0,
+            "prompt_cache_miss_tokens": 1386,
+            "prompt_cache_miss_tokens_calls_with_value": 8,
+            "prompt_cache_miss_tokens_calls_without_value": 0,
             "planned_calls": 8,
             "attempted_calls": 8,
             "unattempted_calls": 0,
-            "calls_with_usage": 7,
-            "calls_without_usage": 1
+            "calls_with_usage": 8,
+            "calls_without_usage": 0
           },
           "sum_answer_call_seconds": 4.7232647000055294,
-          "sum_judge_call_seconds": 12.270498166035395
+          "sum_judge_call_seconds": 7.852283958054613
         },
         "3": {
           "planned": 7,
@@ -406,17 +413,16 @@
         },
         "conv-42": {
           "planned": 10,
-          "scored": 9,
-          "correct": 7,
-          "accuracy_on_scored": 0.7777777777777778,
-          "correct_over_planned": 0.7,
-          "scoring_coverage": 0.9,
+          "scored": 10,
+          "correct": 8,
+          "accuracy_on_scored": 0.8,
+          "correct_over_planned": 0.8,
+          "scoring_coverage": 1.0,
           "generation_statuses": {
             "ok": 10
           },
           "judge_statuses": {
-            "judge_failed": 1,
-            "scored": 9
+            "scored": 10
           },
           "abstentions": 0,
           "ordinary_wrong": 2,
@@ -443,29 +449,29 @@
             "calls_without_usage": 0
           },
           "judge_usage": {
-            "prompt_tokens": 1886,
-            "prompt_tokens_calls_with_value": 9,
-            "prompt_tokens_calls_without_value": 1,
-            "completion_tokens": 9,
-            "completion_tokens_calls_with_value": 9,
-            "completion_tokens_calls_without_value": 1,
-            "total_tokens": 1895,
-            "total_tokens_calls_with_value": 9,
-            "total_tokens_calls_without_value": 1,
+            "prompt_tokens": 2047,
+            "prompt_tokens_calls_with_value": 10,
+            "prompt_tokens_calls_without_value": 0,
+            "completion_tokens": 10,
+            "completion_tokens_calls_with_value": 10,
+            "completion_tokens_calls_without_value": 0,
+            "total_tokens": 2057,
+            "total_tokens_calls_with_value": 10,
+            "total_tokens_calls_without_value": 0,
             "prompt_cache_hit_tokens": 0,
-            "prompt_cache_hit_tokens_calls_with_value": 9,
-            "prompt_cache_hit_tokens_calls_without_value": 1,
-            "prompt_cache_miss_tokens": 1886,
-            "prompt_cache_miss_tokens_calls_with_value": 9,
-            "prompt_cache_miss_tokens_calls_without_value": 1,
+            "prompt_cache_hit_tokens_calls_with_value": 10,
+            "prompt_cache_hit_tokens_calls_without_value": 0,
+            "prompt_cache_miss_tokens": 2047,
+            "prompt_cache_miss_tokens_calls_with_value": 10,
+            "prompt_cache_miss_tokens_calls_without_value": 0,
             "planned_calls": 10,
             "attempted_calls": 10,
             "unattempted_calls": 0,
-            "calls_with_usage": 9,
-            "calls_without_usage": 1
+            "calls_with_usage": 10,
+            "calls_without_usage": 0
           },
           "sum_answer_call_seconds": 8.037584400004562,
-          "sum_judge_call_seconds": 10.069200790952891
+          "sum_judge_call_seconds": 5.650986582972109
         },
         "conv-48": {
           "planned": 10,
@@ -554,17 +560,16 @@
     "N": {
       "run_id": "e138dedb-266b-4c42-9d8e-0deeb5df6fa3",
       "planned": 30,
-      "scored": 29,
-      "correct": 21,
-      "accuracy_on_scored": 0.7241379310344828,
-      "correct_over_planned": 0.7,
-      "scoring_coverage": 0.9666666666666667,
+      "scored": 30,
+      "correct": 22,
+      "accuracy_on_scored": 0.7333333333333333,
+      "correct_over_planned": 0.7333333333333333,
+      "scoring_coverage": 1.0,
       "generation_statuses": {
         "ok": 30
       },
       "judge_statuses": {
-        "scored": 29,
-        "judge_failed": 1
+        "scored": 30
       },
       "abstentions": 2,
       "ordinary_wrong": 6,
@@ -591,29 +596,29 @@
         "calls_without_usage": 0
       },
       "judge_usage": {
-        "prompt_tokens": 5281,
-        "prompt_tokens_calls_with_value": 29,
-        "prompt_tokens_calls_without_value": 1,
-        "completion_tokens": 29,
-        "completion_tokens_calls_with_value": 29,
-        "completion_tokens_calls_without_value": 1,
-        "total_tokens": 5310,
-        "total_tokens_calls_with_value": 29,
-        "total_tokens_calls_without_value": 1,
+        "prompt_tokens": 5421,
+        "prompt_tokens_calls_with_value": 30,
+        "prompt_tokens_calls_without_value": 0,
+        "completion_tokens": 30,
+        "completion_tokens_calls_with_value": 30,
+        "completion_tokens_calls_without_value": 0,
+        "total_tokens": 5451,
+        "total_tokens_calls_with_value": 30,
+        "total_tokens_calls_without_value": 0,
         "prompt_cache_hit_tokens": 0,
-        "prompt_cache_hit_tokens_calls_with_value": 29,
-        "prompt_cache_hit_tokens_calls_without_value": 1,
-        "prompt_cache_miss_tokens": 5281,
-        "prompt_cache_miss_tokens_calls_with_value": 29,
-        "prompt_cache_miss_tokens_calls_without_value": 1,
+        "prompt_cache_hit_tokens_calls_with_value": 30,
+        "prompt_cache_hit_tokens_calls_without_value": 0,
+        "prompt_cache_miss_tokens": 5421,
+        "prompt_cache_miss_tokens_calls_with_value": 30,
+        "prompt_cache_miss_tokens_calls_without_value": 0,
         "planned_calls": 30,
         "attempted_calls": 30,
         "unattempted_calls": 0,
-        "calls_with_usage": 29,
-        "calls_without_usage": 1
+        "calls_with_usage": 30,
+        "calls_without_usage": 0
       },
       "sum_answer_call_seconds": 19.38917059999949,
-      "sum_judge_call_seconds": 30.196557292016223,
+      "sum_judge_call_seconds": 25.740803875029087,
       "by_category": {
         "1": {
           "planned": 8,
@@ -803,17 +808,16 @@
         },
         "4": {
           "planned": 7,
-          "scored": 6,
-          "correct": 6,
+          "scored": 7,
+          "correct": 7,
           "accuracy_on_scored": 1.0,
-          "correct_over_planned": 0.8571428571428571,
-          "scoring_coverage": 0.8571428571428571,
+          "correct_over_planned": 1.0,
+          "scoring_coverage": 1.0,
           "generation_statuses": {
             "ok": 7
           },
           "judge_statuses": {
-            "scored": 6,
-            "judge_failed": 1
+            "scored": 7
           },
           "abstentions": 0,
           "ordinary_wrong": 0,
@@ -840,29 +844,29 @@
             "calls_without_usage": 0
           },
           "judge_usage": {
-            "prompt_tokens": 983,
-            "prompt_tokens_calls_with_value": 6,
-            "prompt_tokens_calls_without_value": 1,
-            "completion_tokens": 6,
-            "completion_tokens_calls_with_value": 6,
-            "completion_tokens_calls_without_value": 1,
-            "total_tokens": 989,
-            "total_tokens_calls_with_value": 6,
-            "total_tokens_calls_without_value": 1,
+            "prompt_tokens": 1123,
+            "prompt_tokens_calls_with_value": 7,
+            "prompt_tokens_calls_without_value": 0,
+            "completion_tokens": 7,
+            "completion_tokens_calls_with_value": 7,
+            "completion_tokens_calls_without_value": 0,
+            "total_tokens": 1130,
+            "total_tokens_calls_with_value": 7,
+            "total_tokens_calls_without_value": 0,
             "prompt_cache_hit_tokens": 0,
-            "prompt_cache_hit_tokens_calls_with_value": 6,
-            "prompt_cache_hit_tokens_calls_without_value": 1,
-            "prompt_cache_miss_tokens": 983,
-            "prompt_cache_miss_tokens_calls_with_value": 6,
-            "prompt_cache_miss_tokens_calls_without_value": 1,
+            "prompt_cache_hit_tokens_calls_with_value": 7,
+            "prompt_cache_hit_tokens_calls_without_value": 0,
+            "prompt_cache_miss_tokens": 1123,
+            "prompt_cache_miss_tokens_calls_with_value": 7,
+            "prompt_cache_miss_tokens_calls_without_value": 0,
             "planned_calls": 7,
             "attempted_calls": 7,
             "unattempted_calls": 0,
-            "calls_with_usage": 6,
-            "calls_without_usage": 1
+            "calls_with_usage": 7,
+            "calls_without_usage": 0
           },
           "sum_answer_call_seconds": 4.376796499996999,
-          "sum_judge_call_seconds": 10.60303008503979
+          "sum_judge_call_seconds": 6.147276668052655
         }
       },
       "by_session": {
@@ -930,17 +934,16 @@
         },
         "conv-42": {
           "planned": 10,
-          "scored": 9,
-          "correct": 7,
-          "accuracy_on_scored": 0.7777777777777778,
-          "correct_over_planned": 0.7,
-          "scoring_coverage": 0.9,
+          "scored": 10,
+          "correct": 8,
+          "accuracy_on_scored": 0.8,
+          "correct_over_planned": 0.8,
+          "scoring_coverage": 1.0,
           "generation_statuses": {
             "ok": 10
           },
           "judge_statuses": {
-            "scored": 9,
-            "judge_failed": 1
+            "scored": 10
           },
           "abstentions": 0,
           "ordinary_wrong": 2,
@@ -967,29 +970,29 @@
             "calls_without_usage": 0
           },
           "judge_usage": {
-            "prompt_tokens": 1851,
-            "prompt_tokens_calls_with_value": 9,
-            "prompt_tokens_calls_without_value": 1,
-            "completion_tokens": 9,
-            "completion_tokens_calls_with_value": 9,
-            "completion_tokens_calls_without_value": 1,
-            "total_tokens": 1860,
-            "total_tokens_calls_with_value": 9,
-            "total_tokens_calls_without_value": 1,
+            "prompt_tokens": 1991,
+            "prompt_tokens_calls_with_value": 10,
+            "prompt_tokens_calls_without_value": 0,
+            "completion_tokens": 10,
+            "completion_tokens_calls_with_value": 10,
+            "completion_tokens_calls_without_value": 0,
+            "total_tokens": 2001,
+            "total_tokens_calls_with_value": 10,
+            "total_tokens_calls_without_value": 0,
             "prompt_cache_hit_tokens": 0,
-            "prompt_cache_hit_tokens_calls_with_value": 9,
-            "prompt_cache_hit_tokens_calls_without_value": 1,
-            "prompt_cache_miss_tokens": 1851,
-            "prompt_cache_miss_tokens_calls_with_value": 9,
-            "prompt_cache_miss_tokens_calls_without_value": 1,
+            "prompt_cache_hit_tokens_calls_with_value": 10,
+            "prompt_cache_hit_tokens_calls_without_value": 0,
+            "prompt_cache_miss_tokens": 1991,
+            "prompt_cache_miss_tokens_calls_with_value": 10,
+            "prompt_cache_miss_tokens_calls_without_value": 0,
             "planned_calls": 10,
             "attempted_calls": 10,
             "unattempted_calls": 0,
-            "calls_with_usage": 9,
-            "calls_without_usage": 1
+            "calls_with_usage": 10,
+            "calls_without_usage": 0
           },
           "sum_answer_call_seconds": 6.980675299997529,
-          "sum_judge_call_seconds": 14.654754290997516
+          "sum_judge_call_seconds": 10.19900087401038
         },
         "conv-48": {
           "planned": 10,
@@ -1078,20 +1081,19 @@
     "A": {
       "run_id": "26621aa0-6ff1-4b24-8004-2abd587e97ab",
       "planned": 30,
-      "scored": 27,
-      "correct": 20,
-      "accuracy_on_scored": 0.7407407407407407,
-      "correct_over_planned": 0.6666666666666666,
-      "scoring_coverage": 0.9,
+      "scored": 30,
+      "correct": 22,
+      "accuracy_on_scored": 0.7333333333333333,
+      "correct_over_planned": 0.7333333333333333,
+      "scoring_coverage": 1.0,
       "generation_statuses": {
         "ok": 30
       },
       "judge_statuses": {
-        "scored": 27,
-        "judge_failed": 3
+        "scored": 30
       },
       "abstentions": 2,
-      "ordinary_wrong": 5,
+      "ordinary_wrong": 6,
       "answer_usage": {
         "prompt_tokens": 128182,
         "prompt_tokens_calls_with_value": 30,
@@ -1115,43 +1117,42 @@
         "calls_without_usage": 0
       },
       "judge_usage": {
-        "prompt_tokens": 4861,
-        "prompt_tokens_calls_with_value": 27,
-        "prompt_tokens_calls_without_value": 3,
-        "completion_tokens": 27,
-        "completion_tokens_calls_with_value": 27,
-        "completion_tokens_calls_without_value": 3,
-        "total_tokens": 4888,
-        "total_tokens_calls_with_value": 27,
-        "total_tokens_calls_without_value": 3,
+        "prompt_tokens": 5374,
+        "prompt_tokens_calls_with_value": 30,
+        "prompt_tokens_calls_without_value": 0,
+        "completion_tokens": 30,
+        "completion_tokens_calls_with_value": 30,
+        "completion_tokens_calls_without_value": 0,
+        "total_tokens": 5404,
+        "total_tokens_calls_with_value": 30,
+        "total_tokens_calls_without_value": 0,
         "prompt_cache_hit_tokens": 0,
-        "prompt_cache_hit_tokens_calls_with_value": 27,
-        "prompt_cache_hit_tokens_calls_without_value": 3,
-        "prompt_cache_miss_tokens": 4861,
-        "prompt_cache_miss_tokens_calls_with_value": 27,
-        "prompt_cache_miss_tokens_calls_without_value": 3,
+        "prompt_cache_hit_tokens_calls_with_value": 30,
+        "prompt_cache_hit_tokens_calls_without_value": 0,
+        "prompt_cache_miss_tokens": 5374,
+        "prompt_cache_miss_tokens_calls_with_value": 30,
+        "prompt_cache_miss_tokens_calls_without_value": 0,
         "planned_calls": 30,
         "attempted_calls": 30,
         "unattempted_calls": 0,
-        "calls_with_usage": 27,
-        "calls_without_usage": 3
+        "calls_with_usage": 30,
+        "calls_without_usage": 0
       },
       "sum_answer_call_seconds": 19.47417690002476,
-      "sum_judge_call_seconds": 28.742444791074377,
+      "sum_judge_call_seconds": 15.175721625040751,
       "by_category": {
         "1": {
           "planned": 8,
-          "scored": 7,
-          "correct": 4,
-          "accuracy_on_scored": 0.5714285714285714,
-          "correct_over_planned": 0.5,
-          "scoring_coverage": 0.875,
+          "scored": 8,
+          "correct": 5,
+          "accuracy_on_scored": 0.625,
+          "correct_over_planned": 0.625,
+          "scoring_coverage": 1.0,
           "generation_statuses": {
             "ok": 8
           },
           "judge_statuses": {
-            "scored": 7,
-            "judge_failed": 1
+            "scored": 8
           },
           "abstentions": 0,
           "ordinary_wrong": 3,
@@ -1178,29 +1179,29 @@
             "calls_without_usage": 0
           },
           "judge_usage": {
-            "prompt_tokens": 1451,
-            "prompt_tokens_calls_with_value": 7,
-            "prompt_tokens_calls_without_value": 1,
-            "completion_tokens": 7,
-            "completion_tokens_calls_with_value": 7,
-            "completion_tokens_calls_without_value": 1,
-            "total_tokens": 1458,
-            "total_tokens_calls_with_value": 7,
-            "total_tokens_calls_without_value": 1,
+            "prompt_tokens": 1655,
+            "prompt_tokens_calls_with_value": 8,
+            "prompt_tokens_calls_without_value": 0,
+            "completion_tokens": 8,
+            "completion_tokens_calls_with_value": 8,
+            "completion_tokens_calls_without_value": 0,
+            "total_tokens": 1663,
+            "total_tokens_calls_with_value": 8,
+            "total_tokens_calls_without_value": 0,
             "prompt_cache_hit_tokens": 0,
-            "prompt_cache_hit_tokens_calls_with_value": 7,
-            "prompt_cache_hit_tokens_calls_without_value": 1,
-            "prompt_cache_miss_tokens": 1451,
-            "prompt_cache_miss_tokens_calls_with_value": 7,
-            "prompt_cache_miss_tokens_calls_without_value": 1,
+            "prompt_cache_hit_tokens_calls_with_value": 8,
+            "prompt_cache_hit_tokens_calls_without_value": 0,
+            "prompt_cache_miss_tokens": 1655,
+            "prompt_cache_miss_tokens_calls_with_value": 8,
+            "prompt_cache_miss_tokens_calls_without_value": 0,
             "planned_calls": 8,
             "attempted_calls": 8,
             "unattempted_calls": 0,
-            "calls_with_usage": 7,
-            "calls_without_usage": 1
+            "calls_with_usage": 8,
+            "calls_without_usage": 0
           },
           "sum_answer_call_seconds": 5.955752100038808,
-          "sum_judge_call_seconds": 8.382489333103877
+          "sum_judge_call_seconds": 3.8363731250865385
         },
         "2": {
           "planned": 8,
@@ -1266,20 +1267,19 @@
         },
         "3": {
           "planned": 7,
-          "scored": 6,
+          "scored": 7,
           "correct": 2,
-          "accuracy_on_scored": 0.3333333333333333,
+          "accuracy_on_scored": 0.2857142857142857,
           "correct_over_planned": 0.2857142857142857,
-          "scoring_coverage": 0.8571428571428571,
+          "scoring_coverage": 1.0,
           "generation_statuses": {
             "ok": 7
           },
           "judge_statuses": {
-            "scored": 6,
-            "judge_failed": 1
+            "scored": 7
           },
           "abstentions": 2,
-          "ordinary_wrong": 2,
+          "ordinary_wrong": 3,
           "answer_usage": {
             "prompt_tokens": 29978,
             "prompt_tokens_calls_with_value": 7,
@@ -1303,43 +1303,42 @@
             "calls_without_usage": 0
           },
           "judge_usage": {
-            "prompt_tokens": 1032,
-            "prompt_tokens_calls_with_value": 6,
-            "prompt_tokens_calls_without_value": 1,
-            "completion_tokens": 6,
-            "completion_tokens_calls_with_value": 6,
-            "completion_tokens_calls_without_value": 1,
-            "total_tokens": 1038,
-            "total_tokens_calls_with_value": 6,
-            "total_tokens_calls_without_value": 1,
+            "prompt_tokens": 1201,
+            "prompt_tokens_calls_with_value": 7,
+            "prompt_tokens_calls_without_value": 0,
+            "completion_tokens": 7,
+            "completion_tokens_calls_with_value": 7,
+            "completion_tokens_calls_without_value": 0,
+            "total_tokens": 1208,
+            "total_tokens_calls_with_value": 7,
+            "total_tokens_calls_without_value": 0,
             "prompt_cache_hit_tokens": 0,
-            "prompt_cache_hit_tokens_calls_with_value": 6,
-            "prompt_cache_hit_tokens_calls_without_value": 1,
-            "prompt_cache_miss_tokens": 1032,
-            "prompt_cache_miss_tokens_calls_with_value": 6,
-            "prompt_cache_miss_tokens_calls_without_value": 1,
+            "prompt_cache_hit_tokens_calls_with_value": 7,
+            "prompt_cache_hit_tokens_calls_without_value": 0,
+            "prompt_cache_miss_tokens": 1201,
+            "prompt_cache_miss_tokens_calls_with_value": 7,
+            "prompt_cache_miss_tokens_calls_without_value": 0,
             "planned_calls": 7,
             "attempted_calls": 7,
             "unattempted_calls": 0,
-            "calls_with_usage": 6,
-            "calls_without_usage": 1
+            "calls_with_usage": 7,
+            "calls_without_usage": 0
           },
           "sum_answer_call_seconds": 4.413639999984298,
-          "sum_judge_call_seconds": 8.313768541964237
+          "sum_judge_call_seconds": 3.832918374973815
         },
         "4": {
           "planned": 7,
-          "scored": 6,
-          "correct": 6,
+          "scored": 7,
+          "correct": 7,
           "accuracy_on_scored": 1.0,
-          "correct_over_planned": 0.8571428571428571,
-          "scoring_coverage": 0.8571428571428571,
+          "correct_over_planned": 1.0,
+          "scoring_coverage": 1.0,
           "generation_statuses": {
             "ok": 7
           },
           "judge_statuses": {
-            "scored": 6,
-            "judge_failed": 1
+            "scored": 7
           },
           "abstentions": 0,
           "ordinary_wrong": 0,
@@ -1366,29 +1365,29 @@
             "calls_without_usage": 0
           },
           "judge_usage": {
-            "prompt_tokens": 973,
-            "prompt_tokens_calls_with_value": 6,
-            "prompt_tokens_calls_without_value": 1,
-            "completion_tokens": 6,
-            "completion_tokens_calls_with_value": 6,
-            "completion_tokens_calls_without_value": 1,
-            "total_tokens": 979,
-            "total_tokens_calls_with_value": 6,
-            "total_tokens_calls_without_value": 1,
+            "prompt_tokens": 1113,
+            "prompt_tokens_calls_with_value": 7,
+            "prompt_tokens_calls_without_value": 0,
+            "completion_tokens": 7,
+            "completion_tokens_calls_with_value": 7,
+            "completion_tokens_calls_without_value": 0,
+            "total_tokens": 1120,
+            "total_tokens_calls_with_value": 7,
+            "total_tokens_calls_without_value": 0,
             "prompt_cache_hit_tokens": 0,
-            "prompt_cache_hit_tokens_calls_with_value": 6,
-            "prompt_cache_hit_tokens_calls_without_value": 1,
-            "prompt_cache_miss_tokens": 973,
-            "prompt_cache_miss_tokens_calls_with_value": 6,
-            "prompt_cache_miss_tokens_calls_without_value": 1,
+            "prompt_cache_hit_tokens_calls_with_value": 7,
+            "prompt_cache_hit_tokens_calls_without_value": 0,
+            "prompt_cache_miss_tokens": 1113,
+            "prompt_cache_miss_tokens_calls_with_value": 7,
+            "prompt_cache_miss_tokens_calls_without_value": 0,
             "planned_calls": 7,
             "attempted_calls": 7,
             "unattempted_calls": 0,
-            "calls_with_usage": 6,
-            "calls_without_usage": 1
+            "calls_with_usage": 7,
+            "calls_without_usage": 0
           },
           "sum_answer_call_seconds": 4.241748200001894,
-          "sum_judge_call_seconds": 8.093451957916841
+          "sum_judge_call_seconds": 3.553695166890975
         }
       },
       "by_session": {
@@ -1456,17 +1455,16 @@
         },
         "conv-42": {
           "planned": 10,
-          "scored": 9,
-          "correct": 7,
-          "accuracy_on_scored": 0.7777777777777778,
-          "correct_over_planned": 0.7,
-          "scoring_coverage": 0.9,
+          "scored": 10,
+          "correct": 8,
+          "accuracy_on_scored": 0.8,
+          "correct_over_planned": 0.8,
+          "scoring_coverage": 1.0,
           "generation_statuses": {
             "ok": 10
           },
           "judge_statuses": {
-            "scored": 9,
-            "judge_failed": 1
+            "scored": 10
           },
           "abstentions": 0,
           "ordinary_wrong": 2,
@@ -1493,46 +1491,45 @@
             "calls_without_usage": 0
           },
           "judge_usage": {
-            "prompt_tokens": 1825,
-            "prompt_tokens_calls_with_value": 9,
-            "prompt_tokens_calls_without_value": 1,
-            "completion_tokens": 9,
-            "completion_tokens_calls_with_value": 9,
-            "completion_tokens_calls_without_value": 1,
-            "total_tokens": 1834,
-            "total_tokens_calls_with_value": 9,
-            "total_tokens_calls_without_value": 1,
+            "prompt_tokens": 1965,
+            "prompt_tokens_calls_with_value": 10,
+            "prompt_tokens_calls_without_value": 0,
+            "completion_tokens": 10,
+            "completion_tokens_calls_with_value": 10,
+            "completion_tokens_calls_without_value": 0,
+            "total_tokens": 1975,
+            "total_tokens_calls_with_value": 10,
+            "total_tokens_calls_without_value": 0,
             "prompt_cache_hit_tokens": 0,
-            "prompt_cache_hit_tokens_calls_with_value": 9,
-            "prompt_cache_hit_tokens_calls_without_value": 1,
-            "prompt_cache_miss_tokens": 1825,
-            "prompt_cache_miss_tokens_calls_with_value": 9,
-            "prompt_cache_miss_tokens_calls_without_value": 1,
+            "prompt_cache_hit_tokens_calls_with_value": 10,
+            "prompt_cache_hit_tokens_calls_without_value": 0,
+            "prompt_cache_miss_tokens": 1965,
+            "prompt_cache_miss_tokens_calls_with_value": 10,
+            "prompt_cache_miss_tokens_calls_without_value": 0,
             "planned_calls": 10,
             "attempted_calls": 10,
             "unattempted_calls": 0,
-            "calls_with_usage": 9,
-            "calls_without_usage": 1
+            "calls_with_usage": 10,
+            "calls_without_usage": 0
           },
           "sum_answer_call_seconds": 7.03575800001272,
-          "sum_judge_call_seconds": 9.726546000048984
+          "sum_judge_call_seconds": 5.186789209023118
         },
         "conv-48": {
           "planned": 10,
-          "scored": 8,
-          "correct": 7,
-          "accuracy_on_scored": 0.875,
-          "correct_over_planned": 0.7,
-          "scoring_coverage": 0.8,
+          "scored": 10,
+          "correct": 8,
+          "accuracy_on_scored": 0.8,
+          "correct_over_planned": 0.8,
+          "scoring_coverage": 1.0,
           "generation_statuses": {
             "ok": 10
           },
           "judge_statuses": {
-            "scored": 8,
-            "judge_failed": 2
+            "scored": 10
           },
           "abstentions": 0,
-          "ordinary_wrong": 1,
+          "ordinary_wrong": 2,
           "answer_usage": {
             "prompt_tokens": 42312,
             "prompt_tokens_calls_with_value": 10,
@@ -1556,29 +1553,29 @@
             "calls_without_usage": 0
           },
           "judge_usage": {
-            "prompt_tokens": 1399,
-            "prompt_tokens_calls_with_value": 8,
-            "prompt_tokens_calls_without_value": 2,
-            "completion_tokens": 8,
-            "completion_tokens_calls_with_value": 8,
-            "completion_tokens_calls_without_value": 2,
-            "total_tokens": 1407,
-            "total_tokens_calls_with_value": 8,
-            "total_tokens_calls_without_value": 2,
+            "prompt_tokens": 1772,
+            "prompt_tokens_calls_with_value": 10,
+            "prompt_tokens_calls_without_value": 0,
+            "completion_tokens": 10,
+            "completion_tokens_calls_with_value": 10,
+            "completion_tokens_calls_without_value": 0,
+            "total_tokens": 1782,
+            "total_tokens_calls_with_value": 10,
+            "total_tokens_calls_without_value": 0,
             "prompt_cache_hit_tokens": 0,
-            "prompt_cache_hit_tokens_calls_with_value": 8,
-            "prompt_cache_hit_tokens_calls_without_value": 2,
-            "prompt_cache_miss_tokens": 1399,
-            "prompt_cache_miss_tokens_calls_with_value": 8,
-            "prompt_cache_miss_tokens_calls_without_value": 2,
+            "prompt_cache_hit_tokens_calls_with_value": 10,
+            "prompt_cache_hit_tokens_calls_without_value": 0,
+            "prompt_cache_miss_tokens": 1772,
+            "prompt_cache_miss_tokens_calls_with_value": 10,
+            "prompt_cache_miss_tokens_calls_without_value": 0,
             "planned_calls": 10,
             "attempted_calls": 10,
             "unattempted_calls": 0,
-            "calls_with_usage": 8,
-            "calls_without_usage": 2
+            "calls_with_usage": 10,
+            "calls_without_usage": 0
           },
           "sum_answer_call_seconds": 7.143180300015956,
-          "sum_judge_call_seconds": 13.962715791130904
+          "sum_judge_call_seconds": 4.935749416123144
         }
       },
       "support_coverage": {
@@ -1605,22 +1602,22 @@
   },
   "paired": {
     "M_vs_N": {
-      "common_scored": 28,
+      "common_scored": 30,
       "left_wins": 1,
       "right_wins": 0,
-      "ties": 27
+      "ties": 29
     },
     "M_vs_A": {
-      "common_scored": 26,
+      "common_scored": 30,
       "left_wins": 1,
       "right_wins": 0,
-      "ties": 25
+      "ties": 29
     },
     "N_vs_A": {
-      "common_scored": 27,
+      "common_scored": 30,
       "left_wins": 0,
       "right_wins": 0,
-      "ties": 27
+      "ties": 30
     }
   }
 }
