@@ -45,13 +45,13 @@ class DevelopmentTests(unittest.TestCase):
         folder = self.output / session["sample_id"] / f"session-{session['session_number']:03d}/attempt-001"
         folder.mkdir(parents=True)
         write_json(folder / "memories.json", [{"id": "0f27307b-3602-4c20-8db7-198311cd4101", "vector": [1.0] + [0.0]*383,
-                   "payload": {"memory": "Test fixture only", "source_sample_id": session["sample_id"],
+                   "payload": {"memory": "Test fixture only", "entry_type": "factual", "source_sample_id": session["sample_id"],
                                "source_session_id": f"session_{session['session_number']}",
                                "source_message_id": f"D{session['session_number']}:1"}}])
         write_json(folder / "summary.json", {"status": status, "input_sha256": session["sha256"],
                    "synthetic": False, "execution": "live", "sample_id": session["sample_id"],
                    "session_id": f"session_{session['session_number']}", "upstream_revision": UPSTREAM_REV,
-                   "config": development.read_json(self.profile), "disk_readback_verified": True,
+                   "config": development.read_json(self.profile), "disk_readback_verified": True, "entry_count": 1,
                    "memories_sha256": sha256(folder / "memories.json")})
         return folder
 
@@ -71,6 +71,75 @@ class DevelopmentTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     self.make_plan()
                 del self.rows[0][change]
+
+    def heldout_plan(self):
+        data = self.root / "heldout.conversations.json"
+        selected = self.root / "locomo-phase2-heldout.json"
+        rows = [dict(self.rows[0], sample_id="conv-49"), dict(self.rows[1], sample_id="conv-44")]
+        write_json(data, rows)
+        splits = {"development": development.DEVELOPMENT, "heldout": ["conv-49", "conv-44"]}
+        original = self.root / "locomo-smoke.json"
+        write_json(original, {"splits": splits, "lightmem": {"revision": UPSTREAM_REV}})
+        write_json(selected, {"splits": splits, "phase1_manifest_sha256": sha256(original),
+                              "output_sha256": {"model/heldout.conversations.json": sha256(data)}})
+        patcher = patch.object(development, "CONFIGS", self.root)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        self.data, self.selection = data, selected
+        return self.make_plan()
+
+    def test_heldout_checkpoints_and_assembly_are_split_specific(self):
+        plan = self.heldout_plan()
+        self.assertNotIn("development", plan)
+        self.assertEqual(plan["heldout"], ["conv-49", "conv-44"])
+        for session in plan["sessions"]:
+            self.checkpoint(session)
+        args = SimpleNamespace(plan=self.output / "plan.json", conversation="conv-48",
+                               output=self.root / "handoff", limit=0)
+        with self.assertRaisesRegex(ValueError, "outside frozen split"):
+            development.run_plan(args)
+        with self.assertRaisesRegex(ValueError, "outside frozen split"):
+            development.assemble(args)
+        args.conversation = None
+        with patch.object(development, "build") as generate:
+            self.assertEqual(development.run_plan(args)["completed_sessions_skipped"], 4)
+        generate.assert_not_called()
+        self.assertEqual(list(development.assemble(args)), plan["heldout"])
+        record = development.read_json(args.output / "run-record.json")
+        self.assertEqual(len(record["checkpoints"]), 4)
+        self.assertEqual(record["source_sha256"], sha256(self.data))
+        self.assertEqual(record["conversations"]["conv-49"]["entry_types"], {"factual": 2})
+        hashes = development.read_json(args.output / "files.sha256.json")
+        self.assertIn("run-record.json", hashes)
+        self.assertIn("inputs/conv-44/session-002.json", hashes)
+        self.assertTrue(all(sha256(args.output / name) == digest for name, digest in hashes.items()))
+
+    def test_heldout_rejects_substitute_manifest_and_mixed_plan(self):
+        plan = self.heldout_plan()
+        plan["development"] = development.DEVELOPMENT
+        write_json(self.output / "plan.json", plan)
+        with self.assertRaisesRegex(ValueError, "Invalid plan identity"):
+            development.validate_plan(self.output / "plan.json")
+        substituted = development.read_json(self.selection)
+        substituted["output_sha256"]["model/heldout.conversations.json"] = sha256(self.profile)
+        write_json(self.root / "other.json", substituted)
+        with self.assertRaisesRegex(ValueError, "Held-out manifest"):
+            development.make_plan(self.data, self.root / "other.json", self.profile, self.output)
+
+    def test_heldout_rejects_changed_conversation_before_model_call(self):
+        self.heldout_plan()
+        write_json(self.data, self.rows)
+        with patch.object(development, "build") as generate, self.assertRaisesRegex(ValueError, "file hash"):
+            development.run_plan(SimpleNamespace(plan=self.output / "plan.json", conversation=None, limit=1))
+        generate.assert_not_called()
+
+    def test_heldout_rejects_redistributed_message_counts(self):
+        plan = self.heldout_plan()
+        plan["sessions"][0]["message_count"] += 1
+        plan["sessions"][1]["message_count"] -= 1
+        write_json(self.output / "plan.json", plan)
+        with self.assertRaisesRegex(ValueError, "Session identity"):
+            development.validate_plan(self.output / "plan.json")
 
     def test_duplicate_within_conversation_rejected(self):
         self.rows[0]["conversation"]["session_2"][0]["dia_id"] = "D1:1"
