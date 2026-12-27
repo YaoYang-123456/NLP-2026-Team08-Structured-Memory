@@ -144,7 +144,8 @@ def run(bundle, sample_id, upstream, model_path, out, responses=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bundle", type=Path, required=True)
-    parser.add_argument("--sample-id", choices=("conv-48", "conv-42", "conv-41"), required=True)
+    splits = read_json(ROOT / "configs/locomo-phase2-heldout.json")["splits"]
+    parser.add_argument("--sample-id", choices=splits["development"] + splits["heldout"], required=True)
     parser.add_argument("--upstream", type=Path, required=True)
     parser.add_argument("--model-path", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
