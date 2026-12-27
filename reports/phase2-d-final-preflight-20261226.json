@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-26",
+  "main": "9dd16c29d9c3f210f72c103445f108813fb5e222",
+  "dependency_version": "phase2-c-development-20261226",
+  "dependency_status": "reviewed",
+  "source_map_sha256": "49bdc8cb35988c4857ac183238a0934b6892984caee4a4f37f2e9e28c7066f0e",
+  "dependencies_sha256": "429a5659bbbe9afeaf2eca50460ac656ff314426962bf99f0b4dc611611163e2",
+  "bundle_sha256": "93e8fee1e30af3152c9fd6eecfc32df2d947edd85c621c58f369cff7d60cc01a",
+  "actual_parent_pool": 69,
+  "global_parents": 91,
+  "global_sentences": 1144,
+  "global_dependencies": 162,
+  "revised_parents_in_candidate_pool": 0,
+  "projected_dependency_rows_unchanged": 30,
+  "alignment": {
+    "comparison": "B and local D common inputs and recorded rankings only",
+    "bundle_sha256": "93e8fee1e30af3152c9fd6eecfc32df2d947edd85c621c58f369cff7d60cc01a",
+    "file_or_config_differences": [],
+    "matching_rankings": 30,
+    "row_differences": [],
+    "dependency_version": "phase2-c-development-20261226",
+    "dependency_status": "reviewed",
+    "aligned": true
+  },
+  "inputs_sha256": {
+    "M": "5a83fdfed02502c5c8463731a4d83580914585c211b0f41f266f7294a1471fbb",
+    "N": "202e60eb8b31dc250777451b069ce4c26be4e743bd9af17b4683df2c80276ac1",
+    "A": "26cfa10141299b785f7ca0c14889c430c360997084c1d0104bab21081fcf55c3"
+  },
+  "input_hashes_unchanged_from_shared_baseline": true,
+  "mock_verification": {
+    "verified": true,
+    "run_id": "dfc2e7f9-2c62-4023-8520-fbbf6bede056",
+    "method": "S2",
+    "variant": "A",
+    "status": "simulated",
+    "planned_questions": 30,
+    "processed_questions": 30,
+    "unprocessed_questions": 0,
+    "real_calls": 0,
+    "abstained_questions": 0,
+    "recorded_usage_totals": {},
+    "usage_missing_call_counts": {}
+  },
+  "guard_tests_passed": 4,
+  "launcher_sha256": "7bd305ebc5ff96ea30cab7b96461e4f99fd96066a020afb250af9738a23425d8",
+  "conservative_peak_forecast_cny": "1.123492",
+  "approved_limit_cny": 3,
+  "actual_model_requests": 0,
+  "actual_model_cost_cny": 0,
+  "real_run_id": null,
+  "execution_status": "not_started",
+  "local_blockers": [
+    "Configure DEEPSEEK_API_KEY locally",
+    "Explicit user approval to transmit frozen questions and selected derived evidence to DeepSeek and incur up to CNY 3"
+  ],
+  "auto_review": "Paid execution rejected before process start pending explicit user authorization for external transmission and charges",
+  "stage": "pre_execution_snapshot",
+  "superseded_by": "reports/phase2-d-real-A-dev30-20261226.json"
+}

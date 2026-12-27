@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-26",
+  "run_id": "26621aa0-6ff1-4b24-8004-2abd587e97ab",
+  "schema_version": "qa-run-v2",
+  "status": "completed",
+  "simulated": false,
+  "method": "S2",
+  "variant": "A",
+  "planned_questions": 30,
+  "attempted_model_calls": 30,
+  "successful_questions": 30,
+  "failed_questions": 0,
+  "unattempted_questions": 0,
+  "abstained_questions": 2,
+  "retries": 0,
+  "interrupted_questions": 0,
+  "started_utc": "2026-12-26T08:19:25.262792+00:00",
+  "finished_utc": "2026-12-26T08:19:44.816822+00:00",
+  "started_local": "2026-12-26T16:19:25.262792+08:00",
+  "finished_local": "2026-12-26T16:19:44.816822+08:00",
+  "wall_seconds": 19.55403,
+  "mean_call_seconds": 0.649139,
+  "requested_model": "deepseek-flash",
+  "returned_models": {
+    "deepseek-flash": 30
+  },
+  "model_revision_note": "Provider returned the alias deepseek-flash, not a separate immutable revision identifier.",
+  "usage": {
+    "prompt_tokens": 128182,
+    "completion_tokens": 1015,
+    "total_tokens": 129197,
+    "prompt_cache_hit_tokens": 62462,
+    "prompt_cache_miss_tokens": 65720
+  },
+  "usage_missing_call_counts": {},
+  "cost": {
+    "calculated_cny": "0.07102924",
+    "approved_limit_cny": "3",
+    "budget_guard_peak_upper_cny": "0.264484",
+    "basis": "Provider usage and published prices; account invoice not independently retrieved",
+    "pricing_checked_date": "2026-12-26",
+    "pricing_url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+    "periods": {
+      "off_peak": 30
+    },
+    "off_peak_cny_per_million": {
+      "cache_hit": "0.02",
+      "cache_miss": "1",
+      "output": "4"
+    }
+  },
+  "dependency_version": "phase2-c-development-20261226",
+  "dependency_status": "reviewed",
+  "bundle_sha256": "93e8fee1e30af3152c9fd6eecfc32df2d947edd85c621c58f369cff7d60cc01a",
+  "input_sha256": "26cfa10141299b785f7ca0c14889c430c360997084c1d0104bab21081fcf55c3",
+  "qa_config_sha256": "7af5e6b512a17db6280554427efa4ecee3a22de818726f5ee178bab320b77f62",
+  "code_sha256": {
+    "scripts/run_qa.py": "4d1adb2b7a8008f09eab2d3754be0edb5fd3edcb9d5b34900560325c1609b110",
+    "src/llm_client.py": "7323a4add4c11a0534294d6dbbacb4bdf0849748decded65343f186092c4a2fb",
+    "src/evidence_budget.py": "c9482c7d42535113aef45a1437549b5acf8bf50fda19e1ab8129d36e77711787",
+    "src/metamem_pilot/data.py": "cd5c9d49a274ec9e1b684b4b9728d33c3f6e94f9f76c3441e9c28307acace416"
+  },
+  "launcher_sha256": "7bd305ebc5ff96ea30cab7b96461e4f99fd96066a020afb250af9738a23425d8",
+  "verification": {
+    "verified": true,
+    "run_id": "26621aa0-6ff1-4b24-8004-2abd587e97ab",
+    "method": "S2",
+    "variant": "A",
+    "status": "completed",
+    "planned_questions": 30,
+    "processed_questions": 30,
+    "unprocessed_questions": 0,
+    "real_calls": 30,
+    "abstained_questions": 2,
+    "recorded_usage_totals": {
+      "prompt_tokens": 128182,
+      "completion_tokens": 1015,
+      "total_tokens": 129197,
+      "prompt_cache_hit_tokens": 62462,
+      "prompt_cache_miss_tokens": 65720
+    },
+    "usage_missing_call_counts": {}
+  },
+  "accuracy": null,
+  "judgments_status": "pending_E",
+  "real_run_directory": "output/phase2-d-final-20261226/qa-A-real",
+  "handoff": {
+    "filename": "Team08-D-to-E-A-dev30-20261226.zip",
+    "local_path": "output/phase2-d-final-20261226/Team08-D-to-E-A-dev30-20261226.zip",
+    "bytes": 1452193,
+    "sha256": "13afd17592f51554840d10fa9babc15092d55fbc9c4e0efb3e903a8db44c2939",
+    "member_sha256": {
+      "qa-A-real/run.json": "2cff88218f5b346b05a815efb629c9c5c89033ad8ee00bdff5590b7ed1f61ed3",
+      "qa-A-real/inputs.jsonl": "26cfa10141299b785f7ca0c14889c430c360997084c1d0104bab21081fcf55c3",
+      "qa-A-real/requests.jsonl": "656f0c4315c4b7ad5a4ef4c6e05f18db315590438b11119b29a14acaffd152b0",
+      "qa-A-real/calls.jsonl": "15e2099f463fbebbc59aaca478c9d5d883b12cc2273d94d58ffd443299775d21",
+      "qa-A-real/predictions.jsonl": "6660e383ea977980367e6a3b129d3d2c26c45d1555b94856fa533d1f01d193ac",
+      "README.md": "15a575542d71dcb5647d7da03c6a96e964b4793b590c99e21bb8037f0f6dbac9",
+      "run-summary.json": "5bd7e2263c2933a7cad29248b398d4475f10301c3ea5592db7cc5efad57d24b5",
+      "qa-A-verification.json": "4658a5979794cefb4eaaf47df285863ba5d4c0dca718c11882d41bf3a6eb80ce",
+      "execution-budget.json": "0933f0a980a030cc134b3994604b5d17ec8c013539340c54a21fac99d29a4f0a",
+      "selection-manifest.json": "19e0131ea0a6708f405b38912733eda1d7d8ccae53872212b7d76c6c473a7e01",
+      "source/execute_A.py": "7bd305ebc5ff96ea30cab7b96461e4f99fd96066a020afb250af9738a23425d8"
+    },
+    "delivery_status": "prepared_locally_not_sent",
+    "crc_ok": true
+  }
+}
