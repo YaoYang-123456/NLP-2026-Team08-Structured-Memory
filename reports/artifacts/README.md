@@ -54,3 +54,15 @@ PR #46 提交的[60 条逐题裁判交接](../e-judge-audit-handoff-20261021.jso
 - 文件 [phase2-c-dependency-review-20261124.json](phase2-c-dependency-review-20261124.json)，90,650 字节。
 - SHA-256 `17749f88dc63e9f45f9501e14c31f843190b9c6ff3ce328e7592b919c8eaf989`。
 - 读取 `edges` 中的父综合 ID 和从 0 开始的句位，在 D 的原核对包中查对应句子。统计、典型案例及复核范围见 [C 前文依赖复核](../phase2-c-dependency-review-20261124.md)。
+
+## 阶段二 E 开发集评分（2026-12-27）
+
+公开结果包含 M/N/A 三组 30 题的裁判计分、逐题状态和用量汇总，不含题目文本、标准答案、模型回答或完整裁判请求。补测后 90 道题全部有最终裁判结果。原始运行包、完整标签和裁判记录保留在本地 `data/`。
+
+- **结果说明**：[phase2-e-development-results-20261227.md](../phase2-e-development-results-20261227.md)
+- **汇总**：[phase2-e-dev30-summary-20261227.json](phase2-e-dev30-summary-20261227.json)，61,964 字节
+- **逐题统计**：[phase2-e-dev30-per-question-20261227.csv](phase2-e-dev30-per-question-20261227.csv)，13,664 字节
+- **汇总 SHA-256**：`a9892a69ddb8066ae5744d6d7fd6223a4d6565debd7b76833b8c819574eb9bb9`
+- **逐题统计 SHA-256**：`543583150890c58677a213eb9ffa5c08159a4e8534a3572abf738dc8b06c5695`
+
+可用仓库 `scripts/evaluate_phase2.py` 搭配本地三组 `qa-run-v2`、E 标签、裁判记录与支持标注离线复算。不要把本地标签、支持标注、原始运行包或裁判记录提交到 Git。
