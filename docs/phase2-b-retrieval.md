@@ -14,11 +14,11 @@ B 的 [PR #79](https://github.com/YaoYang-123456/NLP-2026-Team08-Structured-Memo
 
 `sample_id, qa_index, question, category, query_vector, units, parents, embedding, scope`。
 
-- 问题与类别必须匹配A已冻结的无标签题单文件，该文件SHA-256匹配原配置；只支持原30道开发题或其原5道子集。category只作输出元数据。
+- 问题与类别必须匹配 A 已冻结的无标签题单。默认使用开发集 30 题或其原 5 题子集，留出集需显式指定下文的记忆索引。category 只作输出元数据。
 - embedding对象必须与A配置完全一致；query_vector与unit.vector为相同384维有限非零向量。正式输入需来自同一C/native导出或同版本缓存，不能混用本轮诊断重新编码的向量。
 - scope说明实际候选范围及向量出处，必须非空。不能把每题原5条综合、归档69条称为原生91条全库。
 - units逐项字段恰为`id, kind, text, vector, source_ids, parent, position`。kind为`event`或`synthesis_sentence`；event的parent/position为null；句子的parent为父综合ID，position为0起始句位。
-- parents是按原检索顺序排列的综合级记录，逐项`id,text,source_ids`；类型隐含为synthesis。text必须保留`Time range: ...`首行及完整父文本。CLI核对冻结S2交接包哈希并逐题验证原五条完整文本、来源和顺序，拒绝换父文本；M严格要求原五条；N使用同一份父文本映射，不能为M另挑五条。
+- parents 是按检索顺序排列的综合级记录，每条含 `id,text,source_ids`。text 保留 `Time range: ...` 首行及完整父文本。开发集逐题核对冻结 S2 归档中的五条原文、来源和顺序。留出集从同会话原生记忆核对这五条。M 和 N 共用父综合。
 - 主ID为source_ids首项；所有ID限定在本题sample_id命名空间。同ID同内容的完全重复候选合并并记日志，同ID冲突报错；同文不同ID不合并。父ID+句位重复报错，不将相似度当成身份去重。
 - `summary_parts`沿用原型完整句切分；每句必须逐字匹配父文本对应句位及来源。引用原父文本不等于已证实原始对话蕴含。
 
@@ -36,7 +36,24 @@ B 的 [PR #79](https://github.com/YaoYang-123456/NLP-2026-Team08-Structured-Memo
 
 F.count在每次完整试选上计算，包含短编号、kind、完整正文和省略标记。M五条先过prepare，放不下明确失败；最终再prepare，不自动删证据、不截断文本。输出contexts严格只含`source_ids/kind/text`。
 
-## 运行与重建
+## 留出集共同候选校验
+
+使用 [D 的原生记忆交接包](../reports/phase2-d-heldout-synthesis-20261227.md) 解压出的 `memory-index.json`。保留其同目录的 `sentence-index.jsonl` 和各会话数据。接收方沿用同一份无标签候选文件，问题向量和句向量直接来自该文件，避免在不同机器上重新编码。
+
+```powershell
+python scripts/run_mn.py --bundle data/shared-heldout/bundle.jsonl `
+  --questions data/locomo-phase2/model/heldout.inputs.json `
+  --heldout-memory-index data/phase2-handoffs/20261227/native-memory/memory-index.json `
+  --tokenizer-cache data/tokenizer-cache --out output/mn-heldout
+```
+
+该入口只处理已经准备好的候选。D 用 `scripts/run_context_packing.py` 时传入同一项 `--heldout-memory-index`，并另传 C 针对新综合生成的依赖文件。开发集的具体依赖边不适用于这批综合。
+
+- A 的 [留出清单](../configs/locomo-phase2-heldout.json) 固定无标签题单的 SHA-256。候选行必须与整份题单逐题同序。若 A/E 决定整会话剔除，需按公布的有效题单更新冻结依据，不能在本地自行删题。
+- 按 [D 的公开指纹](../reports/phase2-d-heldout-synthesis-20261227.json) 核对两个索引及原生导出。对每行的共享问题向量，按原生余弦顺序取同会话前五条综合，检查原文、顺序、来源和完整句位。事件用原向量与 BM25 各召回至多 120 条，核对并集以及事件正文、向量与来源。排序、MMR 和 4,096 证据预算不变。
+- B 的 `manifest.json` 与 D 的 `controls/manifest.json` 应具有相同的 `questions_sha256`、`memory_index_sha256`、`sentence_index_sha256`、`bundle_sha256`、`ordered_parents_sha256` 和 `ordered_rankings_sha256`。再比对两份 M/N 输入文件，D 入口同时检查 A 与 controls 逐题的共同排序。
+
+## 开发集运行与重建
 
 ```powershell
 python scripts/run_mn.py --bundle <无标签共同候选.jsonl> `
