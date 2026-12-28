@@ -1,0 +1,94 @@
+{
+  "zip_name": "Team08-F-to-D-heldout-events-20261227.zip",
+  "bytes": 14809279,
+  "sha256": "1701953fc3592f37d457367a1e131f5cafa792091ca373009b05a8f2330d915a",
+  "crc_verified": true,
+  "manifest_files_verified": 204,
+  "source_sha256": "41ed4cb4504c3c422e2b71975e84a21f539d27f02e66f09026a26bc7743202a2",
+  "plan_sha256": "2ed462e7db4d48baac7f6dd877ca9a2284e98597d40537363fc29916b447c875",
+  "sessions": 181,
+  "events": 6936,
+  "sqlite_integrity": true,
+  "events_by_conversation": {
+    "conv-49": 927,
+    "conv-44": 1199,
+    "conv-47": 1177,
+    "conv-50": 996,
+    "conv-43": 1146,
+    "conv-26": 770,
+    "conv-30": 721
+  },
+  "status": "offline_synthesis_prepared_not_executed",
+  "date": "2026-12-27",
+  "reviewed_pr": 93,
+  "reviewed_head": "c64f6ae99e0e8f5a498a1f075d5b7f55a6354966",
+  "source_inputs_equal_frozen_conversations": true,
+  "checkpoint_sources_verified": true,
+  "event_provenance_verified": true,
+  "vectors": {
+    "dimensions": 384,
+    "finite": true,
+    "normalized": true,
+    "max_norm_error": 1.0929227656220064e-07
+  },
+  "preparations": {
+    "conv-49": {
+      "windows": 25,
+      "events": 927,
+      "proposal_sha256": "540dca2a49490d5ab0fd8145d56bc2b430af7edcf6c2cac11d342ea52b493354"
+    },
+    "conv-44": {
+      "windows": 28,
+      "events": 1199,
+      "proposal_sha256": "90b370f1b5faddd22d1591e9784f5f909c247df13c8a9883b83da7641ed97c04"
+    },
+    "conv-47": {
+      "windows": 31,
+      "events": 1177,
+      "proposal_sha256": "2828b9c4b573f1acc2f84a906b5aa713f3de036276637e58de813ffe637010ed"
+    },
+    "conv-50": {
+      "windows": 30,
+      "events": 996,
+      "proposal_sha256": "7b5bc81180999188ea2ceb76d1f3eb0aebc56ff48029a9c1c01a1f24121b3d9e"
+    },
+    "conv-43": {
+      "windows": 29,
+      "events": 1146,
+      "proposal_sha256": "734d0485664cb29790d33ce51fe7272984e46dca08dc3d4f0e2144aa7a22f7a6"
+    },
+    "conv-26": {
+      "windows": 19,
+      "events": 770,
+      "proposal_sha256": "a706c9911db1f0f0febe5ee430b5d6708b54242056f49c7965ee064e69215c83"
+    },
+    "conv-30": {
+      "windows": 19,
+      "events": 721,
+      "proposal_sha256": "e58d1adecc020ce1aecc2d610fb205c5b1439790dfb70ec4b11127d8aa040f5d"
+    }
+  },
+  "windows": 181,
+  "actual_synthesis_requests": 0,
+  "cl100k_message_content_tokens": 593795,
+  "cost_projection": {
+    "basis": "proxy input tokens plus development synthesis output scaled by 181/91; all cache misses",
+    "estimated_output_tokens": 71274.21978021978,
+    "offpeak_cny": 0.8788918791208791,
+    "peak_cny": 1.7577837582417581,
+    "ceiling_cny": 3,
+    "official_prices_checked_date": "2026-12-27",
+    "pricing_url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+  },
+  "execution_policy": {
+    "endpoint": "https://api.deepseek.com/chat/completions",
+    "model": "deepseek-flash",
+    "data": "derived heldout events and native synthesis instructions; no QA or answer labels",
+    "max_tokens": 8192,
+    "temperature": 0,
+    "top_p": 1,
+    "automatic_retries": 0,
+    "failure": "retain records and stop",
+    "budget": "reserve next request at peak all-miss upper cost; stop before CNY 3"
+  }
+}
