@@ -1,4 +1,4 @@
-"""Offline M/N/A and paired S1 inputs using the same frozen development bundle."""
+"""Offline M/N/A and paired S1 inputs using the same frozen candidate bundle."""
 import argparse
 import hashlib
 import json
@@ -18,7 +18,8 @@ def write_json(path, value):
                     encoding='utf-8', newline='\n')
 
 
-def run(bundle, questions, dependencies_path, out, cache, config_path=None, max_tokens=4096):
+def run(bundle, questions, dependencies_path, out, cache, config_path=None, max_tokens=4096,
+        *, heldout_memory_index=None):
     from evidence_budget import EvidenceBudget
     if out.exists():
         raise FileExistsError(out)
@@ -59,7 +60,8 @@ def run(bundle, questions, dependencies_path, out, cache, config_path=None, max_
                        'dependencies': dependency_rows[row['sample_id'], row['qa_index']],
                        'variants': {'A': selection, 'S1': ablation}})
     # B owns frozen question, namespace, embedding and original-five validation.
-    controls = run_controls(bundle, questions, out / 'controls', cache, config_path, max_tokens)
+    controls = run_controls(bundle, questions, out / 'controls', cache, config_path, max_tokens,
+                            heldout_memory_index=heldout_memory_index)
     control_traces = json.loads((out / 'controls/trace.json').read_text(encoding='utf-8'))
     if [t['common_ranking_sha256'] for t in traces] != [t['common_ranking_sha256'] for t in control_traces]:
         raise ValueError('A and M/N rankings differ')
@@ -88,7 +90,9 @@ if __name__ == '__main__':
     for name in ('bundle', 'questions', 'dependencies', 'out', 'tokenizer-cache'):
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--config', type=Path)
+    parser.add_argument('--heldout-memory-index', type=Path, help='Shared #94 index for the M/N controls')
     parser.add_argument('--max-tokens', type=int, default=4096)
     args = parser.parse_args()
     print(json.dumps(run(args.bundle, args.questions, args.dependencies, args.out,
-                         args.tokenizer_cache, args.config, args.max_tokens)))
+                         args.tokenizer_cache, args.config, args.max_tokens,
+                         heldout_memory_index=args.heldout_memory_index)))
