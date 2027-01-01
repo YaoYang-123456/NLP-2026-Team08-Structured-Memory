@@ -1,0 +1,6 @@
+{
+  "old_baseline_same": 100,
+  "old_event_same": 7,
+  "different_source_sets": 92,
+  "mean_source_jaccard": 0.9032809115445393
+}

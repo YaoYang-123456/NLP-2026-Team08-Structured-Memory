@@ -1,0 +1,17 @@
+﻿arm,group,n,calls,correct,strict,prefix,input,output
+base4096,regular,100,100,67,8,21,425279,3155
+base4096,adversarial,50,50,,8,40,212810,1510
+guide-base4096,regular,100,100,70,0,16,435679,3483
+guide-base4096,adversarial,50,50,,2,39,218010,1694
+alone2048,regular,100,100,68,6,19,220597,3302
+alone2048,adversarial,50,50,,11,44,110375,1521
+guide-alone2048,regular,100,100,68,0,16,230997,3274
+guide-alone2048,adversarial,50,50,,3,42,115575,1639
+guide-alone4096,regular,100,100,70,2,16,439824,3674
+guide-alone4096,adversarial,50,50,,3,45,219836,1910
+guide-line2048,regular,100,100,67,2,15,232036,3440
+guide-line2048,adversarial,50,50,,3,42,116066,1709
+check-alone2048,regular,100,100,61,28,28,230597,2280
+check-alone2048,adversarial,50,50,,48,48,115375,296
+on-demand,regular,100,116,69,2,14,301431,3846
+on-demand,adversarial,50,92,,3,42,300273,3238

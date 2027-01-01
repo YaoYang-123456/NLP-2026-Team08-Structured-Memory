@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>对话记忆实验台 · LoCoMo</title>
+<link rel="icon" href="data:,"><style>/*STYLE*/</style></head>
+<body>
+<header><div class="brand"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#215bd3"/><path fill="white" d="M6 14l14-7 14 7-14 7z"/><path d="M7 20l13 6 13-6M7 26l13 6 13-6" fill="none" stroke="white" stroke-width="2.3" stroke-linejoin="round"/></svg>对话记忆实验台</div><span class="bar">LoCoMo</span>
+<span class="status" id="live"></span><span class="group">自然语言处理　/　第 8 队</span></header>
+<div class="shell">
+<aside><div class="sidehead">对话库 <b id="total"></b></div><nav id="sessions"></nav><div class="bottom"><strong id="allEvents"></strong><br><span id="scope"></span></div></aside>
+<main>
+<div class="toolbar"><h1 id="pair"></h1><span id="meta"></span><button id="examples">选择实验问题 ﹀</button><div id="picker" hidden></div></div>
+<form id="ask"><input id="query" placeholder="输入英文问题，或从右上角选择实验问题" autocomplete="off" maxlength="350" aria-label="提问" required><button id="run">检索记忆 <span>↵</span></button></form>
+<div id="modes"><button data-mode="2k">独立事件 2K</button><button data-mode="4k">独立事件 4K</button><button data-mode="mix">完整综合 4K</button><span id="condition"></span></div>
+<div class="panes"><section id="reply"></section><section class="evidence"><div class="line"><h2 id="eTitle">证据列表</h2><input type="search" id="filter" placeholder="查找证据中的词" aria-label="搜索入选证据"></div><div id="cards"></div></section></div>
+</main></div>
+<script>const archive=null/*OFFLINE*/;
+/*PROGRAM*/</script></body></html>

@@ -1,0 +1,11 @@
+﻿first,second,delta_pp,stable_win,stable_loss,unstable,positive_chats,negative_chats,omit_min,omit_max,tail,permutations,sign_flip_p,actual_input_saved_pct
+guide-event2048,base4096,3.5,5,3,7,4,3,1.163,5.294,54,128,0.421875,45.666
+guide-event2048,guide-base4096,-1.0,4,4,6,4,3,-2.381,0.588,112,128,0.875,46.963
+guide-base4096,base4096,4.5,5,1,5,4,1,2.907,6.395,32,128,0.25,-2.445
+guide-event2048,event2048,3.0,3,1,8,4,1,1.744,4.762,40,128,0.3125,-4.712
+guide-linked4096,guide-base4096,0.5,3,4,3,3,2,-1.19,1.765,128,128,1.0,0.503
+guide-event2048,guide-two2048,5.5,9,2,7,4,3,2.381,8.824,46,128,0.359375,-0.778
+event2048,base4096,0.5,3,2,8,2,4,-2.381,1.765,128,128,1.0,48.111
+calendar4096,base4096,0.0,2,2,6,2,3,-1.744,1.19,128,128,1.0,12.191
+guide-calendar4096,base4096,1.0,2,2,6,2,1,-0.581,2.222,96,128,0.75,9.746
+guide-direct4096,guide-base4096,-1.0,6,6,8,2,3,-2.381,0.588,104,128,0.8125,0.961

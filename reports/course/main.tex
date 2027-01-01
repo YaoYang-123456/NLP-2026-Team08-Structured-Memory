@@ -1,0 +1,73 @@
+% !TeX program = xelatex
+\documentclass{jos}
+\usepackage{indentfirst}
+\newcommand{\topic}{面向长对话问答的结构化事件记忆压缩与推断式读取}
+\hypersetup{pdftitle={\topic},pdfauthor={天津大学自然语言处理课程设计第8队},pdfsubject={长上下文场景结构化记忆建模}}
+% The course specifies size 5 for body text, overriding the smaller journal default.
+\makeatletter
+\renewcommand\normalsize{\@setfontsize\normalsize{10.5bp}{16.3bp}%
+\abovedisplayskip 4pt\belowdisplayskip 4pt\abovedisplayshortskip 3pt\belowdisplayshortskip 3pt}
+\makeatother
+\newcommand{\tabfont}{\jossongti\fontsize{9.5bp}{13.0bp}\selectfont}
+\newcommand{\fine}{\jossongti\fontsize{9bp}{13bp}\selectfont}
+\newcommand{\emphcn}[1]{{\josheiti #1}}
+\newcommand{\tabnote}[1]{\par\vspace{3pt}{\fine\raggedright\noindent 注：#1\par}}
+\newcommand{\online}[2]{\href{#1}{#2}}
+\titleformat{\section}{\josheiti\fontsize{13bp}{18bp}\selectfont}{\thesection}{.8em}{}
+\titleformat{\subsection}{\josheiti\fontsize{11bp}{16bp}\selectfont}{\thesubsection}{.65em}{}
+\titlespacing{\section}{0pt}{9pt}{5pt}
+\titlespacing{\subsection}{0pt}{7pt}{3pt}
+\setlength{\headheight}{16pt}
+\setlength{\intextsep}{5pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.19}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhf{}
+\fancyhead[L]{\fine 天津大学\quad 自然语言处理课程设计\quad 第8队}
+\fancyhead[R]{\fine 长上下文场景结构化记忆建模\quad \thepage}
+\raggedbottom
+\newcommand{\whoF}{hycx233}
+\newcommand{\whoA}{shc00896-sys}
+\newcommand{\whoB}{YaoYang-123456}
+\newcommand{\whoC}{oioioi-521}
+\newcommand{\whoD}{lanshuheng9-oss}
+\newcommand{\whoE}{onlysonder}
+\newcommand{\memberhead}{成员（GitHub）}
+\ifdefined\MemberFile\input{\MemberFile}\fi
+\begin{document}
+\normalsize\setlength{\parindent}{2em}
+\thispagestyle{empty}
+\noindent{\fine 天津大学\quad 自然语言处理\hfill 专题4\quad 组2\quad 第8队}\par
+\vspace{2pt}\hrule height .5pt
+\begin{center}
+{\josheiti\fontsize{14bp}{19bp}\selectfont 自然语言处理课程设计小组报告\par}
+\vspace{7pt}
+{\josheiti\fontsize{16bp}{23bp}\selectfont \topic\par}
+\vspace{4pt}{\fine 2026—2027学年第一学期\qquad 2027年1月1日\par}
+\end{center}
+\begin{table}[H]\centering\tabfont
+\caption{小组分工与贡献度}\label{tab:team}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xr@{}}
+\toprule
+\memberhead & 主要工作及在系统中的作用 & 贡献度\\
+\midrule
+\whoF & 负责统一证据预算与问答接口设计，完成独立事件读取模块、对照实验、逐题复核与总报告撰写。&25\%\\
+\whoA & 负责 LoCoMo 数据整理与运行环境搭建，按会话划分评测集，核验标注隔离、样本规模与评分结果。&15\%\\
+\whoB & 负责原始对话检索、稠密与词法混合排序、事件去冗余及完整综合基线实现，核对候选集一致性。&15\%\\
+\whoC & 负责开发集事件记忆构建，保留说话人、时间与原消息来源，整理多粒度单元及前文依赖样例。&15\%\\
+\whoD & 负责跨事件综合记忆构建，实现候选衔接、前文保护与去综合消融实验，核查上下文打包输入。&15\%\\
+\whoE & 负责多方案自动评分实现，复核开发集支持证据与前文依赖标注，开展错答案例及评分一致性分析。&15\%\\
+\midrule
+合计&&100\%\\\bottomrule
+\end{tabularx}
+\end{table}
+\vspace{4pt}
+\noindent\emphcn{摘要}\quad
+长对话问答需要从跨越多次交谈的历史记录中定位人物在不同时间的经历。将关联事件归纳为跨事件综合记忆有助于整合分散线索，却也会挤占容纳具体细节的上下文空间。围绕这一矛盾，本组在 LoCoMo 数据集上复现 StructMem 的事件抽取与跨事件综合流程，在统一预算下对比完整综合、逐句竞争与前文保护三种方式。实验表明，前文保护虽补全了绝大多数缺失指代，但补入的前文同样消耗预算，总体答对数并未提升。进一步追踪发现，早期去综合消融仅在模型读取前删去综合文本，候选排序仍隐含综合层影响。为此，我们设计并实现了完全脱离综合层的独立事件检索方案：直接基于带说话人、时间与原消息来源的事件库执行混合召回与去冗余排序，按预算装入完整事件，并结合推断式读取提示检验不同记忆表示的表现。在 7 个已有会话新抽取的 100 道普通题上，采用相同推断提示且预算为 4,096 token 时，独立事件与完整综合均答对 70 题，独立方案从头建库可省去 181 次综合生成调用；将证据预算减半至 2,048 token 后，独立方案答对 68 题，问答阶段实际输入较同提示完整综合 4K 减少 46.98\%。另对 50 道对抗题的评测显示，强前提核查虽能提高拒答率，却会显著增加普通题的误拒答。综合建库与推理成本可见，独立事件检索在预算受限或新建记忆库场景中具有实用价值。
+
+\medskip
+\noindent\emphcn{关键词}\quad 长对话问答\quad 结构化记忆\quad 事件检索\quad 证据预算\quad 推断式读取
+\input{method}
+\input{experiments}
+\input{discussion}
+\end{document}

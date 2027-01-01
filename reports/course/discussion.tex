@@ -1,0 +1,72 @@
+\clearpage
+\subsection{典型案例的证据与作答分析}
+本节选取第 1.1 节两道配对结果相反的新增题目，在统一推断提示下核对证据覆盖与最终作答（题意、证据与回答均据原始记录转述）。
+
+\begin{table}[H]\centering\tabfont
+\caption{两道典型新增题的证据覆盖与判分结果（括号内为单题实际输入 token 数）}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+方案 & 八月第一周末的去向（conv-44，题号 22）&反复遇到的烦恼（conv-49，题号 32）\\\midrule
+完整综合 4K & 未召回时间相符的出行记录，回答不知道；判错（4,361）。& 综合段保留“每周找钥匙”线索，回答反复丢钥匙；判对（4,368）。\\
+独立事件 2K & 装入的 40 条事件未纳入目标消息，回答不知道；判错（2,327）。& 召回多次帮助迷路游客的经历并误作烦恼；判错（2,296）。\\
+独立事件 4K & 第 19 条证据提及周末露营计划，回答与女友露营；判对（4,416）。& 第 41 条证据仍指向帮助游客，漏掉钥匙线索；判错（4,410）。\\\bottomrule
+\end{tabularx}
+\end{table}
+
+第一题的关键消息位于第 14 次交谈第 1 条：8 月 4 日恰逢周五，Andrew 提到周末打算与女友露营。独立事件 4K 的 83 条入选事件纳入了该记录，模型据此答出露营并获判通过；完整综合 4K 未装入该消息，独立事件 2K 虽将其召回至候选，但试装超限被跳过。需说明的是，原消息表述的是出行计划而非既成事实，自动判分在细微时态界定上仍有改进空间。
+
+第二题的关键语义在“烦恼”。两次独立事件方案在重排与装入阶段均受“反复”牵引，将多次帮助迷路游客的记录排在前列，目标消息（如 D21:20 在 4K 试装超限）未能入选；完整综合基线虽同样未直接装入这两条事件，但首段综合保留了原对话（D6:13）中“每周找钥匙”的明确表述，帮助模型答对。可见当目标事件排序靠后时，放宽预算未必能将其装入，而综合段在保留高权重跨事件线索上仍有补充价值。
+
+\subsection{对抗题拒答与误拒答的权衡}
+本次抽取的 50 道第 5 类对抗题不含普通参考答案。本文先沿用严格匹配口径，统计整句仅为“I don't know”的次数（忽略大小写、首尾空格与结尾句号）；由于模型常在句后补充理由，另统计以该短语开头的回答数，反映主动表达不确定的倾向（表 8）。
+
+\begin{table}[H]\centering\tabfont
+\caption{不同配置下表达不确定的次数（普通题与对抗题分别统计）}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{对抗题（50 题）}&\multicolumn{2}{c}{普通题（100 题）}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+配置 & 整句匹配 & 前缀匹配 & 整句匹配 & 前缀匹配\\\midrule
+完整综合 4K，原始提示 &8&40&8&21\\
+完整综合 4K，推断提示 &2&39&0&16\\
+独立事件 2K，推断提示 &3&42&0&16\\
+独立事件 2K，前提核查 &48&48&28&28\\\bottomrule
+\end{tabular*}
+\end{table}
+
+在提示中要求先核验人物与行为的直接证据后，对抗题严格拒答由 3 次升至 48 次（共 50 题），而普通题整句与前缀拒答亦分别由 0 次、16 次增至 28 次，答对数由 68 降至 61 题。可见强前提核查在提高对抗题明确拒答比例的同时显著抬高了普通题误拒答代价，需结合权衡。
+
+\clearpage
+\subsection{按需扩大证据预算的离线回放}
+基于单轮输出，我们进行了一项离线回放：当独立事件 2K 的回答以“I don't know”开头时，改用同提示的独立事件 4K 重答，并将两轮调用与输入累加计入总开销（表 9）。
+
+\begin{table}[H]\centering\tabfont
+\caption{按需扩大预算的离线回放结果（均采用独立事件索引与推断提示）}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr rr@{}}
+\toprule
+方法 & 普通题调用 & 普通题答对 & 普通题输入 & 对抗题调用 & 对抗题输入\\\midrule
+固定 2K &100&68&230,997&50&115,575\\
+按需扩至 4K &116&69&301,431&92&300,273\\
+固定 4K &100&70&439,824&50&219,836\\\bottomrule
+\end{tabular*}
+\end{table}
+
+普通题追加 16 次请求后多答对 1 题，总输入低于固定 4K；但 50 道对抗题触发了 42 次重答，累计输入反超固定 4K 达 80,437 token。仅凭“回答不确定”难以区分预算截断与问题前提失实，动态扩容策略需先识别前提冲突再决定是否追加预算。
+
+\section{结论}
+本组围绕长对话结构化记忆完成了系统复现、独立事件索引重构与受控评测。在不同约束下，各方案取舍清晰：新建记忆库且注重细节时，独立事件 4K 可省去 181 次综合调用，在新题上与同提示完整基线同为 70 题；推理输入受限时，独立事件 2K 将单题输入由约 4,357 压至 2,310 token（降幅 46.98\%），仅多错 2 题；已建成综合库且侧重跨时段归纳的任务中，保留综合记忆作补充证据仍具价值。
+
+本次实践最大的工程收获在于必须同步核验送入模型的文本与上游检索链路。前期仅删除输出端综合文本未能察觉排序耦合，直至独立重建索引并逐题核对来源与开销，才理清各阶段的真实收益。
+
+本工作的局限在于新增评测与原留出集共享 7 个会话、问答与判分模型同源且缺少人工盲审，小样本上 1 至 2 题的波动幅度较大。后续可引入全新会话与跨模型及人工复核，细化人物归属与计划类时态的判定，并探索面向重复模式检索的轻量级增强方案。
+
+\renewcommand{\refname}{参考文献及资源}
+\begin{thebibliography}{9}
+\bibitem{structmem} Xu B, Chen Y, Fang J, et al. \online{https://aclanthology.org/2026.acl-short.12/}{StructMem: Structured Memory for Long-Horizon Behavior in LLMs}. In: Proc. of ACL. 2026. 122--146. 事件抽取与跨事件综合。
+\bibitem{lightmem} ZJU NLP. \online{https://github.com/zjunlp/LightMem/tree/8449d574df6bae1bdf3314a1564da65e2f37e046}{LightMem, revision 8449d57}. 记忆构建实现和接口。
+\bibitem{hindsight} Latimer C, Boschi N, Neeser A, et al. \online{https://aclanthology.org/2026.acl-demo.27/}{Hindsight: Structured Agent Memory that Retains, Recalls, and Reflects}. In: Proc. of ACL, System Demonstrations. 2026. 275--285. 多路检索思路。
+\bibitem{locomo} Maharana A, Lee DH, Tulyakov S, et al. \online{https://aclanthology.org/2024.acl-long.747/}{Evaluating Very Long-Term Conversational Memory of LLM Agents}. In: Proc. of ACL. 2024. 13851--13870. 长对话评测任务。
+\bibitem{data} Snap Research. \online{https://github.com/snap-research/locomo/blob/cbfbc1dba6bc53d00625212a0f22d55ffee7c1fc/data/locomo10.json}{LoCoMo, locomo10.json, revision cbfbc1d}. 对话、题目与评分标注来源。
+\bibitem{rrf} Cormack GV, Clarke CLA, Buettcher S. \online{https://doi.org/10.1145/1571941.1572114}{Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods}. In: Proc. of SIGIR. 2009. 758--759. 排名融合。
+\bibitem{mmr} Carbonell J, Goldstein J. \online{https://doi.org/10.1145/290941.291025}{The Use of MMR, Diversity-Based Reranking for Reordering Documents and Producing Summaries}. In: Proc. of SIGIR. 1998. 335--336. 相关性与去冗余。
+\end{thebibliography}
