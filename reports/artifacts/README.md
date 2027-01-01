@@ -2,6 +2,21 @@
 
 这里存放小组各阶段小于 20 MB、且不含密钥与标准答案的公共交接包，方便成员直接下载联调和复算。
 
+## 留出集定版与真实评分 · 2027 年 1 月 1 日
+
+[实验报告](../phase2-heldout-results-20270101.md)末尾的命令可直接复算逐题胜负。CSV 使用 UTF-8，统一为 LF 换行，可用 Python 的 `utf-8-sig` 读取。主实验 `main` 有三组各 100 行，`s1` 为独立的 100 行去综合消融。两份 JSON 含运行编号、分题型和分会话汇总、用量与失败记录。对照[依赖表](../phase2-heldout-dependencies-20270101.md)、[打包统计](../phase2-heldout-packing-20270101.md)及[引用追溯](../phase2-heldout-provenance-20270101.md)时，按同一会话和题号关联，S1 另用方法字段区分。
+
+| 文件 | 字节 | SHA-256 |
+| --- | ---: | --- |
+| [phase2-c-heldout-dependencies-20270101.json](phase2-c-heldout-dependencies-20270101.json) | 89,580 | `cd6e48a838a341abe64bc80f9255b4525c692b7587134f3dd5096c31e31de293` |
+| [phase2-heldout-main-20270101.csv](phase2-heldout-main-20270101.csv) | 42,828 | `e0694d9d9d1e697ba201dd74f9d0897a5957447ad8cc6bc2cb23d97588ceab2f` |
+| [phase2-heldout-main-20270101.json](phase2-heldout-main-20270101.json) | 90,269 | `4496ba29e56b36e3a195e0673e1ad5dc2bd3231fbd5a16127e77901f1c25837d` |
+| [phase2-heldout-packing-20270101.csv](phase2-heldout-packing-20270101.csv) | 7,215 | `cf44c580fda40d26af73b9902f149c5f53f37018917d9b80c527e1f0c29ab029` |
+| [phase2-heldout-packing-20270101.json](phase2-heldout-packing-20270101.json) | 2,525 | `bf8b6c4b2d8ca41d07f51e28ec33ce67d6a7cd5cdb7c0c3bbe0357e175b21660` |
+| [phase2-heldout-provenance-20270101.csv](phase2-heldout-provenance-20270101.csv) | 12,705 | `fb7e8ec76403245e82dce17aad0a023782d5bf130695a83a6f1d831567b26095` |
+| [phase2-heldout-s1-20270101.csv](phase2-heldout-s1-20270101.csv) | 14,512 | `0ea85cbcf19acfc7e7174a7cb08ef2c9ec47dd4ad09a0d993af677e6b8fbeeb5` |
+| [phase2-heldout-s1-20270101.json](phase2-heldout-s1-20270101.json) | 30,316 | `11cffc07a2aaf728878138b8f704dd9d80a6a955ca6879b39292208dfabe3ad4` |
+
 ## F阶段二接口首样：2026-11-03
 
 - **文件**：[phase2-f-contract-20261103.zip](phase2-f-contract-20261103.zip)（8,272 字节）

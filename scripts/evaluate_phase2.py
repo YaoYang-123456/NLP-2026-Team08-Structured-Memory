@@ -1,4 +1,4 @@
-"""Score and summarize verified M/N/A qa-run-v2 batches with E-only labels."""
+"""Score verified S2 M/N/A batches or a separate S1 event-only ablation with E-only labels."""
 
 import argparse
 import csv
@@ -102,12 +102,14 @@ def _file_hash(path):
 
 
 def load_runs(run_dirs, labels, tokenizer_cache=None):
-    """Load three verified, answer-free runs and preserve every planned label key."""
+    """A single A/S1 run is scored separately from the required M/N/A S2 triplet."""
     try:
         from verify_qa_run import verify_run
     except ImportError as exc:
         raise RuntimeError("Phase-two evaluation requires F's merged scripts/verify_qa_run.py (PR #77)") from exc
 
+    run_dirs = tuple(run_dirs)
+    method, variants = ("S1", ("A",)) if len(run_dirs) == 1 else (METHOD, VARIANTS)
     runs = {}
     question_set_hashes = set()
     config_hashes = set()
@@ -117,9 +119,9 @@ def load_runs(run_dirs, labels, tokenizer_cache=None):
         manifest = read_json(directory / "run.json")
         require(manifest.get("schema_version") == "qa-run-v2", f"Not a qa-run-v2 batch: {directory}")
         require(manifest.get("simulated") is False, f"Mock output cannot be scored: {directory}")
-        require(manifest.get("method") == METHOD, f"Expected method={METHOD}: {directory}")
+        require(manifest.get("method") == method, f"Expected method={method}: {directory}")
         variant = manifest.get("variant")
-        require(variant in VARIANTS, f"Expected variant M, N or A: {directory}")
+        require(variant in variants, f"Expected {method} variant in {variants}: {directory}")
         require(variant not in runs, f"More than one run supplied for variant {variant}")
         run_id = manifest.get("run_id")
         require(isinstance(run_id, str) and run_id and run_id not in run_ids,
@@ -160,12 +162,15 @@ def load_runs(run_dirs, labels, tokenizer_cache=None):
                     f"Question or category differs from frozen E labels: {key}")
             require(not {"answer", "reference_answer", "gold_answer", "evidence"}.intersection(row),
                     f"Answer annotations leaked into QA input: {key}")
+            if method == "S1":
+                require(all(block["kind"] == "event" for block in row["contexts"]),
+                        f"S1 contains non-event evidence: {key}")
             input_by_key[key] = row
         require(set(input_by_key) == set(labels), f"Run's planned questions differ from E labels: {directory}")
 
         for row in requests:
             key = qid(row)
-            identity = composite(run_id, variant, METHOD, key)
+            identity = composite(run_id, variant, method, key)
             require(key in input_by_key and key not in request_by_key,
                     f"Duplicate or unknown request key in {directory}: {key}")
             require(tuple(row.get(field) for field in
@@ -176,7 +181,7 @@ def load_runs(run_dirs, labels, tokenizer_cache=None):
 
         for call, prediction in zip(calls, predictions):
             key = qid(prediction)
-            identity = composite(run_id, variant, METHOD, key)
+            identity = composite(run_id, variant, method, key)
             require(key in input_by_key and key not in prediction_by_key,
                     f"Duplicate or unknown prediction key in {directory}: {key}")
             for row in (call, prediction):
@@ -203,12 +208,12 @@ def load_runs(run_dirs, labels, tokenizer_cache=None):
                          "questions": input_by_key, "requests": request_by_key,
                          "predictions": prediction_by_key}
 
-    require(set(runs) == set(VARIANTS), "Supply exactly one real M, N and A run")
+    require(set(runs) == set(variants), f"Supply one real {method} run for each of {variants}")
     require(len(question_set_hashes) == 1 and None not in question_set_hashes,
             "M/N/A use different frozen question sets")
     require(len(config_hashes) == 1 and None not in config_hashes,
             "M/N/A use different model or prompt configurations")
-    return runs
+    return {variant: runs[variant] for variant in variants}
 
 
 def load_support_annotations(path, labels):
@@ -297,7 +302,7 @@ def _judge_record(identity, prediction, label):
 
 
 def run_phase2_judge(runs, labels, output_path):
-    """Make one no-retry fixed judge call per successful M/N/A answer."""
+    """Make one no-retry fixed judge call per successful answer."""
     output_path = Path(output_path)
     if output_path.exists():
         raise ValueError("Judgment output exists; select a fresh E-only output path")
@@ -305,17 +310,16 @@ def run_phase2_judge(runs, labels, output_path):
     if not api_key or not api_key.strip():
         raise ValueError("Set DEEPSEEK_API_KEY in the local environment before --judge-api")
     ordered = []
-    for variant in VARIANTS:
-        run = runs[variant]
+    for variant, run in runs.items():
         for key, label in labels.items():
             identity = {"run_id": run["manifest"]["run_id"], "variant": variant,
-                        "method": METHOD, "sample_id": key[0], "qa_index": key[1]}
+                        "method": run["manifest"]["method"], "sample_id": key[0], "qa_index": key[1]}
             ordered.append(_judge_record(identity, run["predictions"].get(key), label))
     document = {"schema_version": "phase2-judgments-v1",
                 "metadata": {"adjudicator": JUDGE_MODEL, "status": "running",
                              "endpoint": JUDGE_URL, "temperature": 0, "top_p": 1,
                              "max_tokens": 16, "thinking": "disabled", "retries": 0,
-                             "run_ids": {v: runs[v]["manifest"]["run_id"] for v in VARIANTS},
+                             "run_ids": {v: run["manifest"]["run_id"] for v, run in runs.items()},
                              "started_utc": datetime.now(timezone.utc).isoformat()},
                 "items": ordered}
     save_judgments(output_path, document)
@@ -386,14 +390,14 @@ def _validated_judgments(path, runs, labels):
             metadata.get("top_p") == 1 and metadata.get("max_tokens") == 16 and
             metadata.get("thinking") == "disabled" and metadata.get("retries") == 0,
             "Judgment metadata differs from the fixed E adjudicator configuration")
-    expected_run_ids = {variant: runs[variant]["manifest"]["run_id"] for variant in VARIANTS}
+    expected_run_ids = {v: run["manifest"]["run_id"] for v, run in runs.items()}
     require(document.get("metadata", {}).get("run_ids") == expected_run_ids,
-            "Judgment file is bound to different M/N/A runs")
+            "Judgment file is bound to different runs")
     wanted = {}
-    for variant in VARIANTS:
-        run_id = runs[variant]["manifest"]["run_id"]
+    for variant, run in runs.items():
+        manifest = run["manifest"]
         for key in labels:
-            wanted[composite(run_id, variant, METHOD, key)] = (variant, key)
+            wanted[composite(manifest["run_id"], variant, manifest["method"], key)] = (variant, key)
     found = {}
     items = document.get("items")
     require(isinstance(items, list), "Judgment items must be an array")
@@ -510,11 +514,10 @@ def evaluate_phase2(run_dirs, labels_path, judgments_path, *, questions_path=Non
             overrides[key] = item
 
     detailed = []
-    for variant in VARIANTS:
-        run = runs[variant]
+    for variant, run in runs.items():
         manifest = run["manifest"]
         for key, label in labels.items():
-            identity = composite(manifest["run_id"], variant, METHOD, key)
+            identity = composite(manifest["run_id"], variant, manifest["method"], key)
             prediction = run["predictions"].get(key)
             judgment = judgments.get(identity)
             status = prediction.get("status", "missing") if prediction else "missing"
@@ -527,7 +530,7 @@ def evaluate_phase2(run_dirs, labels_path, judgments_path, *, questions_path=Non
             correct = override["correct"] if override else raw_correct
             support_row = _support_for(prediction, support[key]) if support else None
             detailed.append({
-                "run_id": manifest["run_id"], "variant": variant, "method": METHOD,
+                "run_id": manifest["run_id"], "variant": variant, "method": manifest["method"],
                 "sample_id": key[0], "qa_index": key[1], "category": label["category"],
                 "generation_status": status,
                 "score_status": "adjudicated" if override else
@@ -545,7 +548,8 @@ def evaluate_phase2(run_dirs, labels_path, judgments_path, *, questions_path=Non
             })
 
     by_variant = {}
-    for variant in VARIANTS:
+    variants = tuple(runs)
+    for variant in variants:
         rows = [row for row in detailed if row["variant"] == variant]
         by_category = {}
         for category in sorted({row["category"] for row in rows}):
@@ -577,8 +581,8 @@ def evaluate_phase2(run_dirs, labels_path, judgments_path, *, questions_path=Non
         by_variant[variant] = result
 
     paired = {}
-    for left_index, left in enumerate(VARIANTS):
-        for right in VARIANTS[left_index + 1:]:
+    for left_index, left in enumerate(variants):
+        for right in variants[left_index + 1:]:
             left_rows = {qid(row): row for row in detailed if row["variant"] == left}
             right_rows = {qid(row): row for row in detailed if row["variant"] == right}
             common = [(left_rows[key], right_rows[key]) for key in labels
@@ -624,13 +628,15 @@ def evaluate_phase2(run_dirs, labels_path, judgments_path, *, questions_path=Non
                "support_annotations_sha256": _file_hash(support_annotations_path) if support_annotations_path else None,
                "cost_note": "Raw provider usage is retained; no approved price schedule was supplied.",
                "variants": by_variant, "paired": paired}
+    if variants == ("A",):
+        summary["method"] = "S1"
     return summary, public_rows
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", action="append", type=Path, required=True,
-                        help="One verified M, N or A run directory; provide this option three times")
+                        help="Provide M, N and A S2 runs together, or one A/S1 ablation run")
     parser.add_argument("--labels", type=Path, required=True,
                         help="E-only frozen labels JSON; keep it and all judgments local")
     parser.add_argument("--questions", type=Path,
@@ -673,7 +679,7 @@ def main(argv=None):
                       "variants": {v: {"correct": summary["variants"][v]["correct"],
                                       "planned": summary["variants"][v]["planned"],
                                       "scored": summary["variants"][v]["scored"]}
-                                    for v in VARIANTS}, "paired": summary["paired"]},
+                                    for v in summary["variants"]}, "paired": summary["paired"]},
                      ensure_ascii=False, indent=2))
 
 
