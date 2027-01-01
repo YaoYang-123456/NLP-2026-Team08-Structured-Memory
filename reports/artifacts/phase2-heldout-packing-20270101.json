@@ -1,0 +1,138 @@
+{
+  "M_tokens": {
+    "sum": 408197,
+    "count": 100,
+    "min": 4059,
+    "max": 4096
+  },
+  "N_tokens": {
+    "sum": 409334,
+    "count": 100,
+    "min": 4086,
+    "max": 4096
+  },
+  "A_tokens": {
+    "sum": 409239,
+    "count": 100,
+    "min": 4083,
+    "max": 4096
+  },
+  "S1_tokens": {
+    "sum": 340812,
+    "count": 100,
+    "min": 2806,
+    "max": 3835
+  },
+  "A_vs_N_input_changed": {
+    "sum": 93,
+    "count": 93,
+    "min": 0,
+    "max": 1
+  },
+  "N_gaps": {
+    "sum": 262,
+    "count": 93,
+    "min": 0,
+    "max": 6
+  },
+  "A_gaps": {
+    "sum": 0,
+    "count": 0,
+    "min": 0,
+    "max": 0
+  },
+  "preserved_with_predecessor": {
+    "sum": 231,
+    "count": 90,
+    "min": 0,
+    "max": 6
+  },
+  "removed_anchor": {
+    "sum": 31,
+    "count": 26,
+    "min": 0,
+    "max": 2
+  },
+  "N_sentences": {
+    "sum": 1126,
+    "count": 100,
+    "min": 4,
+    "max": 21
+  },
+  "N_dependent_sentences": {
+    "sum": 384,
+    "count": 97,
+    "min": 0,
+    "max": 11
+  },
+  "N_orphan_sentences": {
+    "sum": 260,
+    "count": 93,
+    "min": 0,
+    "max": 6
+  },
+  "N_orphans_kept_in_A": {
+    "sum": 229,
+    "count": 90,
+    "min": 0,
+    "max": 6
+  },
+  "added_sentences": {
+    "sum": 333,
+    "count": 93,
+    "min": 0,
+    "max": 9
+  },
+  "removed_sentences": {
+    "sum": 69,
+    "count": 50,
+    "min": 0,
+    "max": 3
+  },
+  "added_events": {
+    "sum": 13,
+    "count": 12,
+    "min": 0,
+    "max": 2
+  },
+  "removed_events": {
+    "sum": 193,
+    "count": 89,
+    "min": 0,
+    "max": 6
+  },
+  "N_has_gap": {
+    "sum": 93,
+    "count": 93,
+    "min": 0,
+    "max": 1
+  },
+  "A_vs_dec30_input_changed": {
+    "sum": 8,
+    "count": 8,
+    "min": 0,
+    "max": 1
+  },
+  "A_dec30_missing_final": {
+    "sum": 2,
+    "count": 2,
+    "min": 0,
+    "max": 1
+  },
+  "A_vs_S1_synth_removed": {
+    "sum": 1390,
+    "count": 100,
+    "min": 4,
+    "max": 25
+  },
+  "hashes": {
+    "M": "1fe1dedcf424bf2e6c01e2b2f148ee3dce8289e9986df79487147e44874c151f",
+    "N": "d28a578d5fcf299e6e6e426d03fdbe6ef074834e291b097d22ca6d173a8fca1d",
+    "A": "12945ecb9c017329c1f282bceb1fe0bd500e0ef8f16d86e3488fdfae1925827a",
+    "S1": "f217fbfc169a76db234a5dd92618229d938316fc5b283c24b63c06e36d061368"
+  },
+  "map": "cd6e48a838a341abe64bc80f9255b4525c692b7587134f3dd5096c31e31de293",
+  "projection": "37df7023c1e6e52fbc45fae416e1b830859a57612ab85e1771eef613e3e35f0b",
+  "trace": "0e5a5575fa848cbadc5e24c046ff1a8bb55f3208c54b2de8b840db0f449efb3e",
+  "rankings": "0ca008f9257e7d0b43ca249b29ffa04f45a2d46a9ddf22d5fbab5341142dd814"
+}
